@@ -6,6 +6,67 @@
 
     <string name="widget_description">Hora, fecha y clima en un solo bloque.</string>
     <string name="widget_placeholder_place">Córdoba</string>
-    <string name="home_title_stage">Versión en desarrollo</string>
-    <string name="home_body_stage">Agregá el widget desde la pantalla de inicio: mantené apretado un espacio libre y elegí Widgets.</string>
+    <string name="widget_refresh">Actualizar el clima</string>
+    <string name="widget_waiting">Buscando el clima…</string>
+    <string name="widget_temp_condition">%1$d° · %2$s</string>
+    <string name="widget_forecast_saved">Pronóstico guardado</string>
+    <string name="widget_age_hours">Dato de hace %1$d h</string>
+
+    <!-- Condiciones del cielo -->
+    <string name="cond_unknown">Sin dato</string>
+    <string name="cond_clear">Despejado</string>
+    <string name="cond_mostly_clear">Casi despejado</string>
+    <string name="cond_partly_cloudy">Algo nublado</string>
+    <string name="cond_cloudy">Nublado</string>
+    <string name="cond_strong_wind">Viento fuerte</string>
+    <string name="cond_fog">Niebla</string>
+    <string name="cond_drizzle">Llovizna</string>
+    <string name="cond_rain">Lluvia</string>
+    <string name="cond_showers">Chaparrones</string>
+    <string name="cond_heavy_rain">Lluvia intensa</string>
+    <string name="cond_freezing_rain">Lluvia helada</string>
+    <string name="cond_snow">Nieve</string>
+    <string name="cond_thunderstorm">Tormenta</string>
+    <string name="cond_thunderstorm_hail">Tormenta con granizo</string>
+
+    <!-- Fuentes -->
+    <string name="source_open_meteo">Open-Meteo</string>
+    <string name="source_met_norway">MET Norway (respaldo)</string>
+    <string name="source_saved">Pronóstico guardado en el teléfono</string>
+    <string name="no_data">s/d</string>
+
+    <!-- Errores en palabras simples -->
+    <string name="err_no_connection">No había conexión a internet.</string>
+    <string name="err_timeout">El servicio del clima tardó demasiado en responder.</string>
+    <string name="err_server">El servicio del clima tuvo un problema y no respondió bien.</string>
+    <string name="err_rate">El servicio del clima pidió esperar porque recibió muchas consultas.</string>
+    <string name="err_bad_data">El servicio respondió con datos incompletos o imposibles, y se descartaron.</string>
+    <string name="err_blocked">El servicio del clima rechazó la consulta.</string>
+
+    <!-- Pantalla principal y diagnóstico -->
+    <string name="home_now">Ahora en %1$s</string>
+    <string name="home_feels">Sensación %1$s · Humedad %2$s · Viento %3$s</string>
+    <string name="home_source">Fuente: %1$s</string>
+    <string name="home_add_widget">Agregá el widget desde la pantalla de inicio: mantené apretado un espacio libre y elegí Widgets.</string>
+    <string name="diag_title">Diagnóstico</string>
+    <string name="diag_last_ok">Última actualización correcta</string>
+    <string name="diag_last_try">Último intento</string>
+    <string name="diag_last_error">Último error</string>
+    <string name="diag_source">Fuente en uso</string>
+    <string name="diag_next">Próxima actualización estimada</string>
+    <string name="diag_runs">Actualizaciones cumplidas</string>
+    <string name="diag_runs_value">%1$d de %2$d (%3$d en segundo plano)</string>
+    <string name="diag_permissions">Permisos</string>
+    <string name="diag_permissions_value">Internet: sí · Ubicación: no se usa todavía</string>
+    <string name="diag_battery">Batería</string>
+    <string name="diag_battery_restricted">El sistema está restringiendo la app en segundo plano.</string>
+    <string name="diag_battery_ok">Sin restricciones (grupo %1$s)</string>
+    <string name="diag_battery_unrestricted">Sin restricciones y fuera de la optimización de batería</string>
+    <string name="diag_never">Nunca</string>
+    <string name="diag_none">Ninguno</string>
+    <string name="diag_unknown">Sin programar</string>
+    <string name="diag_refresh">Actualizar ahora</string>
+    <string name="diag_copy">Copiar informe</string>
+    <string name="diag_copied">Informe copiado</string>
+    <string name="diag_updating">Actualizando…</string>
 </resources>
