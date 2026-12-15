@@ -7,13 +7,17 @@ const fs = require('fs'), path = require('path');
 const dir = process.argv[2];
 const admin = new Map(fs.readFileSync(path.join(dir, 'admin1CodesASCII.txt'), 'utf8').split('\n')
   .map(l => l.split('\t')).filter(c => c.length > 1).map(c => [c[0], c[1]]));
+// GeoNames da las provincias argentinas sin tildes; acá se escriben como corresponde.
+const AR_PROV = { 'Cordoba': 'Córdoba', 'Tucuman': 'Tucumán', 'Neuquen': 'Neuquén', 'Entre Rios': 'Entre Ríos', 'Rio Negro': 'Río Negro',
+  'Buenos Aires F.D.': 'Ciudad de Buenos Aires', 'Tierra del Fuego': 'Tierra del Fuego' };
 const rows = [];
 const seen = new Set();
 function add(c) {
   const [, name, , , lat, lon, fclass, , cc, , a1, , , , pop] = c;
   if (fclass !== 'P') return;
   const la = (+lat).toFixed(2), lo = (+lon).toFixed(2);
-  const prov = admin.get(cc + '.' + a1) || '';
+  let prov = admin.get(cc + '.' + a1) || '';
+  if (cc === 'AR') prov = AR_PROV[prov] || prov;
   const key = name + '|' + prov + '|' + cc;
   if (seen.has(key)) return;
   seen.add(key);

@@ -225,14 +225,19 @@ fun PlaceSearch(onPick: (Localities.Entry) -> Unit) {
     val context = LocalContext.current
     var query by remember { mutableStateOf("") }
     var results by remember { mutableStateOf<List<Localities.Entry>>(emptyList()) }
+    var searching by remember { mutableStateOf(false) }
+    // La lista se carga apenas se abre la pantalla, así la primera búsqueda es inmediata.
+    LaunchedEffect(Unit) { withContext(Dispatchers.Default) { Localities.load(context) } }
     LaunchedEffect(query) {
+        searching = true
         results = withContext(Dispatchers.Default) { Localities.search(context, query, 12) }
+        searching = false
     }
     OutlinedTextField(
         value = query, onValueChange = { query = it }, singleLine = true,
         label = { Text(stringResource(R.string.place_search)) }, modifier = Modifier.fillMaxWidth(),
     )
-    if (query.length >= 2 && results.isEmpty()) Text(stringResource(R.string.place_none), style = MaterialTheme.typography.bodySmall)
+    if (query.length >= 2 && results.isEmpty() && !searching) Text(stringResource(R.string.place_none), style = MaterialTheme.typography.bodySmall)
     results.forEach { e ->
         Text(
             e.label(), style = MaterialTheme.typography.bodyLarge,

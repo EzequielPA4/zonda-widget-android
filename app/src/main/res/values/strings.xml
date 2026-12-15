@@ -109,7 +109,6 @@
     <!-- Configuración del widget -->
     <string name="cfg_pick_theme">Elegí un tema</string>
     <string name="cfg_done">Listo</string>
-    <string name="theme_title">Tema</string>
     <string name="theme_smoked">Vidrio ahumado</string>
     <string name="theme_transparent">Transparente</string>
     <string name="theme_adaptive">Adaptable al fondo</string>

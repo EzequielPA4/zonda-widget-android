@@ -6,6 +6,7 @@ import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
+import androidx.core.net.toUri
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
@@ -264,9 +265,8 @@ private fun About() {
     Text(stringResource(R.string.about_title), style = MaterialTheme.typography.headlineSmall)
     Text("${stringResource(R.string.app_name)} ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.about_body), style = MaterialTheme.typography.bodyMedium)
-    TextButton(onClick = {
-        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(R.string.about_code_url)))) }
-    }) { Text(stringResource(R.string.about_code_url)) }
+    val url = stringResource(R.string.about_code_url)
+    TextButton(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) } }) { Text(url) }
     Text(stringResource(R.string.about_credits_title), style = MaterialTheme.typography.titleSmall)
     Text(stringResource(R.string.about_credits), style = MaterialTheme.typography.bodyMedium)
     Text(stringResource(R.string.about_privacy_title), style = MaterialTheme.typography.titleSmall)
