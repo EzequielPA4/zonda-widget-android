@@ -50,7 +50,9 @@ object Scheduler {
     fun runNow(context: Context, trigger: Trigger, replace: Boolean = true) {
         val req = OneTimeWorkRequestBuilder<RefreshWorker>()
             .setInputData(workDataOf(RefreshWorker.KEY_TRIGGER to trigger.name))
-            .setConstraints(if (trigger == Trigger.BACKGROUND) online else Constraints.NONE)
+            // Siempre con internet como condición: Android solo deja usar la red a las tareas que la piden.
+            // Sin eso, con la app cerrada la consulta salía sin conexión y se mostraba lo guardado.
+            .setConstraints(online)
             .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .build()
         WorkManager.getInstance(context).enqueueUniqueWork(NOW, if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP, req)

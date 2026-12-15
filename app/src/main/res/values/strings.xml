@@ -102,8 +102,13 @@
     <string name="diag_copied">Informe copiado</string>
     <string name="diag_updating">Actualizando…</string>
     <!-- Temas -->
-    <string name="widgets_title">Tus widgets</string>
-    <string name="widget_n">Widget %1$d · %2$s</string>
+    <string name="diag_data_saver">Ahorro de datos</string>
+    <string name="diag_data_saver_on">Activado: con datos móviles el widget se actualiza solo con wifi o con la app abierta</string>
+    <string name="diag_data_saver_allowed">Activado, con ZONDA widget permitida</string>
+    <string name="diag_data_saver_off">Desactivado</string>
+    <!-- Configuración del widget -->
+    <string name="cfg_pick_theme">Elegí un tema</string>
+    <string name="cfg_done">Listo</string>
     <string name="theme_title">Tema</string>
     <string name="theme_smoked">Vidrio ahumado</string>
     <string name="theme_transparent">Transparente</string>
@@ -116,4 +121,35 @@
     <string name="text_auto">Automático</string>
     <string name="text_light">Claro</string>
     <string name="text_dark">Oscuro</string>
+    <string name="text_hint">En automático, el tema transparente elige texto claro u oscuro según tu fondo de pantalla. Si se equivoca, elegilo a mano.</string>
+    <string name="place_title">Lugar</string>
+    <string name="place_fixed">Ciudad fija</string>
+    <string name="place_mine">Mi ubicación</string>
+    <string name="place_current">Ahora: %1$s</string>
+    <string name="place_search">Buscar localidad</string>
+    <string name="place_none">No encontré esa localidad. Probá con otra forma de escribirla.</string>
+    <string name="loc_explain">Para mostrar el clima de donde estés, ZONDA widget usa tu ubicación aproximada solo al abrir la app; nunca la comparte ni guarda un historial.</string>
+    <string name="loc_continue">Continuar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="loc_denied">Sin permiso de ubicación: el widget sigue con la ciudad fija.</string>
+    <string name="loc_unavailable">El teléfono no dio la ubicación. Revisá que esté activada; mientras tanto queda el último lugar.</string>
+    <string name="taps_title">Toques</string>
+    <string name="tap_on_clock">Al tocar la hora</string>
+    <string name="tap_on_date">Al tocar la fecha</string>
+    <string name="tap_on_weather">Al tocar el clima</string>
+    <string name="tap_refresh_fixed">La ruedita siempre actualiza.</string>
+    <string name="tap_alarms">Alarmas</string>
+    <string name="tap_calendar">Calendario</string>
+    <string name="tap_app">Abrir ZONDA</string>
+    <string name="tap_refresh">Actualizar</string>
+    <string name="tap_none">Nada</string>
+    <string name="unit_c">°C</string>
+    <string name="unit_f">°F</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="unit_ms">m/s</string>
+    <string name="unit_mph">mph</string>
+    <string name="unit_kt">nudos</string>
+    <string name="hour_auto">Como el teléfono</string>
+    <string name="hour_24">24 horas</string>
+    <string name="hour_12">12 horas</string>
 </resources>

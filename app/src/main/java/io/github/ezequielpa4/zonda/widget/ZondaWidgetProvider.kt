@@ -9,12 +9,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import io.github.ezequielpa4.zonda.data.Trigger
-import io.github.ezequielpa4.zonda.data.WeatherCenter
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import io.github.ezequielpa4.zonda.data.WidgetSettings
 import io.github.ezequielpa4.zonda.work.Scheduler
 import java.time.LocalDate
@@ -46,28 +40,14 @@ class ZondaWidgetProvider : AppWidgetProvider() {
     }
 
     /**
-     * La ruedita actualiza en el momento, sin esperar a que el sistema programe la tarea:
-     * con la app cerrada, Android podía demorar esa tarea mucho tiempo.
-     * Si no termina a tiempo, queda programada como respaldo.
+     * La ruedita pide una actualización inmediata a WorkManager con internet como condición.
+     * Con la app cerrada, Android solo le da red a una tarea programada así; desde el toque mismo no hay red.
      */
     private fun refreshNow(context: Context) {
-        val pending = goAsync()
-        val app = context.applicationContext
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            try {
-                val done = withTimeoutOrNull(REFRESH_BUDGET_MS) { WeatherCenter.refresh(app, Trigger.MANUAL_REFRESH) }
-                if (done == null) Scheduler.runNow(app, Trigger.MANUAL_REFRESH)
-            } catch (e: Exception) {
-                Scheduler.runNow(app, Trigger.MANUAL_REFRESH)
-            } finally {
-                pending.finish()
-            }
-        }
+        Scheduler.runNow(context, Trigger.MANUAL_REFRESH)
     }
 
     companion object {
-        /** Tiempo máximo dentro del toque. Android corta un receptor a los 60 s; queda margen. */
-        private const val REFRESH_BUDGET_MS = 40_000L
 
         const val ACTION_REFRESH = "io.github.ezequielpa4.zonda.action.REFRESH"
         const val ACTION_MIDNIGHT = "io.github.ezequielpa4.zonda.action.MIDNIGHT"

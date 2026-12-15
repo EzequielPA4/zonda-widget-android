@@ -57,7 +57,9 @@ object WeatherCenter {
         // Al abrir la app no se vuelve a consultar si el dato tiene menos de 15 minutos.
         val openFresh = trigger == Trigger.APP_OPEN &&
             status.lastSuccessAt?.let { now - it < 15 * 60_000L } == true
-        val out = if (manualTooSoon || openFresh) {
+        // Un lugar nuevo, sin datos guardados, se consulta siempre.
+        val missing = places.any { store(ctx).loadForecast(it.key) == null }
+        val out = if (!missing && (manualTooSoon || openFresh)) {
             WeatherRepository.Outcome(emptyMap(), status.currentSource, false, null)
         } else {
             if (trigger == Trigger.MANUAL_REFRESH) store(ctx).saveStatus(status.copy(lastManualNetworkAt = now))

@@ -7,6 +7,7 @@ import io.github.ezequielpa4.zonda.astro.Sun
 import io.github.ezequielpa4.zonda.data.Condition
 import io.github.ezequielpa4.zonda.data.Forecast
 import io.github.ezequielpa4.zonda.data.Place
+import io.github.ezequielpa4.zonda.data.Units
 import io.github.ezequielpa4.zonda.data.Source
 import io.github.ezequielpa4.zonda.data.WeatherConfig
 import java.time.Instant
@@ -51,7 +52,7 @@ data class WidgetContent(
         private val TO = arrayOf("↓", "↙", "←", "↖", "↑", "↗", "→", "↘")
         private val ES = Locale.forLanguageTag("es-AR")
 
-        fun build(context: Context, place: Place, f: Forecast?, now: Long, is24h: Boolean): WidgetContent {
+        fun build(context: Context, place: Place, f: Forecast?, now: Long, is24h: Boolean, units: Units = Units()): WidgetContent {
             val sd = context.getString(R.string.no_data)
             val zone = f?.zoneId?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: ZoneId.systemDefault()
             val phone = ZoneId.systemDefault()
@@ -63,7 +64,7 @@ data class WidgetContent(
             val dateLong = cap(DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", ES).format(nowPhone))
             val clock = DateTimeFormatter.ofPattern(if (is24h) "H:mm" else "h:mm", ES)
             fun time(ms: Long?) = ms?.let { clock.format(Instant.ofEpochMilli(it).atZone(zone)) } ?: sd
-            fun deg(v: Double?) = v?.let { "${it.roundToInt()}°" } ?: sd
+            fun deg(v: Double?) = v?.let { "${units.temp(it)}°" } ?: sd
             fun pct(v: Double?) = v?.let { "${it.roundToInt()} %" } ?: sd
 
             val cur = f?.current
@@ -79,7 +80,7 @@ data class WidgetContent(
                 else -> condText
             }
             val way = cur?.windFromDegrees?.let { ((it / 45).roundToInt()) % 8 }
-            val wind = cur?.windSpeedKmh?.let { "${it.roundToInt()} km/h" + (way?.let { w -> " " + TO[w] } ?: "") } ?: sd
+            val wind = cur?.windSpeedKmh?.let { units.wind(it) + (way?.let { w -> " " + TO[w] } ?: "") } ?: sd
             val vis = cur?.visibilityMeters?.let { m ->
                 val km = m / 1000
                 when { km >= 10 -> "+10 km"; km < 1 -> String.format(ES, "%.1f km", km); else -> "${km.roundToInt()} km" }
@@ -106,11 +107,11 @@ data class WidgetContent(
                 else -> if (moon.waxing) R.string.moon_waxing else R.string.moon_waning
             })
             val fullDay = DateTimeFormatter.ofPattern("d MMM", ES).format(Instant.ofEpochMilli(moon.nextFull).atZone(zone)).replace(".", "")
-            val temp = cur?.let { "${it.temperature.roundToInt()}°C" } ?: "--°"
+            val temp = cur?.let { "${units.temp(it.temperature)}${units.tempSymbol}" } ?: "--°"
             val percent = "${(moon.lit * 100).roundToInt()} %"
             return WidgetContent(
                 dateShort = dateShort, dateLong = dateLong,
-                temp = temp, tempShort = cur?.let { "${it.temperature.roundToInt()}°" } ?: "--°",
+                temp = temp, tempShort = cur?.let { "${units.temp(it.temperature)}°" } ?: "--°",
                 condition = condition, night = night, conditionText = condText, state = state,
                 hiLo = hiLo, place = place.name, placeLine = "${place.name} · $hiLo",
                 facts = facts, sunTitle = sunTitle, rise = time(today.rise), set = time(today.set), today = today,

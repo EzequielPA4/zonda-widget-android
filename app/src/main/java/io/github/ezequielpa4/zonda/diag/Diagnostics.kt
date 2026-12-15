@@ -64,8 +64,19 @@ object Diagnostics {
             context.getString(R.string.diag_calls) to context.getString(R.string.diag_calls_value, st.callsToday, io.github.ezequielpa4.zonda.data.WeatherConfig.DAILY_CALL_CAP, st.capHits),
             context.getString(R.string.diag_permissions) to context.getString(R.string.diag_permissions_value),
             context.getString(R.string.diag_battery) to battery(context),
+            context.getString(R.string.diag_data_saver) to dataSaver(context),
             "Versión" to "${BuildConfig.VERSION_NAME} · Android ${android.os.Build.VERSION.RELEASE}",
         ))
+    }
+
+    /** Ahorro de datos: si está activo, con datos móviles el widget solo se actualiza con la app abierta. */
+    fun dataSaver(context: Context): String {
+        val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
+        return context.getString(when (cm.restrictBackgroundStatus) {
+            android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED -> R.string.diag_data_saver_on
+            android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_WHITELISTED -> R.string.diag_data_saver_allowed
+            else -> R.string.diag_data_saver_off
+        })
     }
 
     /** Si el sistema frena la app: restricción en segundo plano y grupo de espera. */

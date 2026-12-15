@@ -8,14 +8,17 @@
     <!-- WorkManager lo trae por si una tarea pide servicio en primer plano. ZONDA no lo usa. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
 
+    <!-- Opcional: solo si la persona elige "mi ubicación". Aproximada, nunca la precisa. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
     <!-- Para saber si hay app de alarmas y de calendario; si no, el toque abre ZONDA. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.SHOW_ALARMS" />
         </intent>
         <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="content" android:host="com.android.calendar" />
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_CALENDAR" />
         </intent>
     </queries>
 
@@ -32,6 +35,18 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Configuración de cada widget; deja ver el fondo de pantalla real detrás de las vistas previas. -->
+        <activity
+            android:name=".ConfigActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Zonda.Config"
+            android:excludeFromRecents="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
 

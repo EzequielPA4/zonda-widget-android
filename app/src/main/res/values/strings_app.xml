@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+    <string name="widgets_title">Tus widgets</string>
+    <string name="widget_n">Widget %1$d</string>
+    <string name="edit">Editar</string>
+    <string name="add_widget">Agregar un widget</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_temp">Temperatura</string>
+    <string name="settings_wind">Viento</string>
+    <string name="settings_hour">Formato de hora</string>
+
+    <string name="faq_title">Preguntas frecuentes</string>
+    <string-array name="faq_q">
+        <item>¿Qué es la sensación térmica?</item>
+        <item>¿Qué es el punto de rocío?</item>
+        <item>¿Qué significa el índice UV?</item>
+        <item>¿Para qué sirve la presión?</item>
+        <item>¿Qué es la visibilidad?</item>
+        <item>¿Qué es "Lluvia hoy"?</item>
+        <item>¿Cómo leo el viento?</item>
+        <item>¿Qué muestra el arco del sol?</item>
+        <item>¿Qué muestra la luna?</item>
+        <item>¿Por qué dice "(pronóstico)" o "hace 3 h"?</item>
+        <item>¿Qué significa "s/d"?</item>
+        <item>¿Cada cuánto se actualiza?</item>
+        <item>¿De dónde salen los datos?</item>
+        <item>¿Qué datos míos se envían?</item>
+        <item>El widget no se actualiza solo. ¿Qué hago?</item>
+    </string-array>
+    <string-array name="faq_a">
+        <item>Es la temperatura que siente el cuerpo. Con viento se siente más frío; con humedad y calor, más calor.</item>
+        <item>Es la temperatura a la que el aire se satura y se forma rocío o niebla. Cuanto más cerca está de la temperatura, más húmedo se siente. Arriba de 20° se nota pesado.</item>
+        <item>Mide la radiación del sol que quema la piel. De 0 a 2 es bajo; de 3 a 5, moderado; de 6 a 7, alto; de 8 a 10, muy alto; de 11 en adelante, extremo. Desde 3 conviene protector, sombrero y anteojos.</item>
+        <item>Es el peso del aire, medido a nivel del mar. Alrededor de 1013 hPa es lo normal. Si baja rápido suele venir mal tiempo; si sube, tiempo estable.</item>
+        <item>Es hasta dónde se ve con claridad. Con niebla, humo o lluvia fuerte baja mucho. "+10 km" quiere decir que se ve bien.</item>
+        <item>Es la probabilidad más alta de lluvia en alguna hora de hoy en ese lugar. No es la cantidad de agua ni el tiempo que va a llover.</item>
+        <item>Las letras dicen de dónde viene el viento (por ejemplo, "Viento S" viene del sur) y la flecha marca hacia dónde va. Si hay viento fuerte o ráfagas, el cielo dice "Viento fuerte".</item>
+        <item>El arco va del amanecer al anochecer y el punto marca dónde está el sol ahora. Arriba dice cuánto dura el día. Los horarios son los del lugar mostrado.</item>
+        <item>El dibujo muestra la parte iluminada tal como se ve desde tu hemisferio, con el porcentaje iluminado, la fase, la próxima luna llena y la salida y la puesta de hoy.</item>
+        <item>Si no hay conexión, el widget sigue con lo último que guardó. "(pronóstico)" quiere decir que el dato sale del pronóstico guardado para esa hora y no de una medición. "hace 3 h" avisa que el dato tiene más de dos horas.</item>
+        <item>"Sin dato": la fuente no lo informó o llegó un valor imposible. Nunca se inventa un valor.</item>
+        <item>Solo, cada una hora más o menos, cuando Android lo permite. La ruedita pide una actualización en el momento. Para cuidar el servicio gratuito hay un tope de 72 consultas por día.</item>
+        <item>De Open-Meteo. Si no responde, de MET Norway (el instituto meteorológico de Noruega). Si no hay ninguna, del pronóstico guardado. En la app se ve qué fuente se está usando.</item>
+        <item>Solo las coordenadas del lugar, redondeadas a unos 1 km, a Open-Meteo y, si hace falta, a MET Norway. Como en cualquier conexión, ellos ven la dirección IP del teléfono. No hay cuentas, publicidad ni seguimiento.</item>
+        <item>Revisá en "Batería y actualizaciones" que la app pueda funcionar en segundo plano y que el ahorro de datos no la frene.</item>
+    </string-array>
+
+    <string name="battery_title">Batería y actualizaciones</string>
+    <string name="battery_state">Batería: %1$s</string>
+    <string name="battery_data_state">Ahorro de datos: %1$s</string>
+    <string name="battery_warning">Android está frenando la app y el widget puede no actualizarse. Mirá "Batería y actualizaciones".</string>
+    <string name="battery_intro">ZONDA widget usa muy poca batería: una consulta por hora, sin GPS y sin servicios abiertos. Si el widget se queda con datos viejos, en un Motorola:</string>
+    <string-array name="battery_steps">
+        <item>Tocá "Abrir ajustes de la app" acá abajo.</item>
+        <item>Entrá en "Batería" o "Uso de batería de la app".</item>
+        <item>Activá "Permitir uso en segundo plano" o elegí "Optimizada". No hace falta "Sin restricciones".</item>
+        <item>Si usás "Ahorro de batería" de Motorola, dejala fuera de la lista de apps en reposo.</item>
+    </string-array>
+    <string name="battery_open_app">Abrir ajustes de la app</string>
+    <string name="battery_data_intro">Si tenés activado el ahorro de datos, con datos móviles el widget solo se actualiza con wifi o con la app abierta. Podés permitirle usar datos:</string>
+    <string name="battery_open_data">Permitir datos sin restricción</string>
+
+    <string name="about_title">Acerca de</string>
+    <string name="about_body">Reloj, clima, sol y luna en un widget. Sin publicidad, sin cuentas, sin rastreo y sin compras. Software libre bajo la licencia GPL versión 3: podés usarlo, estudiarlo, cambiarlo y compartirlo.</string>
+    <string name="about_code_url" translatable="false">https://github.com/EzequielPA4/zonda</string>
+    <string name="about_credits_title">Datos</string>
+    <string name="about_credits">Clima: Open-Meteo.com (CC BY 4.0). Respaldo: MET Norway, Instituto Meteorológico de Noruega (CC BY 4.0). Localidades: GeoNames.org (CC BY 4.0). Sol y luna: cálculos propios en el teléfono.</string>
+    <string name="about_privacy_title">Privacidad</string>
+    <string name="about_privacy">Para pedir el clima se envían las coordenadas del lugar, redondeadas a dos decimales (unos 1 km), a Open-Meteo y, solo si falla, a MET Norway. Ellos reciben también la dirección IP del teléfono, como en toda conexión a internet. La ubicación es opcional y aproximada: se usa al abrir la app, se guarda solo la última en el teléfono y nunca se comparte con nadie más. El nombre del lugar sale de una lista que viene dentro de la app. No hay analítica ni publicidad.</string>
+</resources>

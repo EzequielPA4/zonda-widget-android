@@ -4,7 +4,6 @@ import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.provider.AlarmClock
 import android.text.format.DateFormat
 import android.util.SizeF
@@ -14,6 +13,11 @@ import io.github.ezequielpa4.zonda.R
 import io.github.ezequielpa4.zonda.data.WeatherCenter
 import io.github.ezequielpa4.zonda.data.WeatherRepository
 import io.github.ezequielpa4.zonda.data.WidgetSettings
+import io.github.ezequielpa4.zonda.data.WidgetConfig
+import io.github.ezequielpa4.zonda.data.AppSettings
+import io.github.ezequielpa4.zonda.data.HourFormat
+import io.github.ezequielpa4.zonda.data.TapAction
+import io.github.ezequielpa4.zonda.data.Units
 
 /**
  * Arma el widget en sus cinco diseños. Android elige cuál mostrar según el espacio, sin despertar la app.
@@ -42,25 +46,40 @@ object WidgetRenderer {
     fun build(context: Context, widgetId: Int, now: Long = System.currentTimeMillis()): RemoteViews =
         RemoteViews(sized(context, widgetId, now).toMap())
 
+    /** Un solo diseño para la vista previa de la configuración: el que corresponde a ese tamaño en dp. */
+    fun preview(context: Context, widgetId: Int, cfg: WidgetConfig, wDp: Float, hDp: Float, now: Long = System.currentTimeMillis()): RemoteViews {
+        val all = sized(context, widgetId, now, cfg, interactive = false)
+        return all.filter { it.first.width <= wDp && it.first.height <= hDp }.maxByOrNull { it.first.width * it.first.height }?.second
+            ?: all.first().second
+    }
+
     /** Los cinco diseños con el tamaño desde el que se usa cada uno. */
-    fun sized(context: Context, widgetId: Int, now: Long = System.currentTimeMillis()): List<Pair<SizeF, RemoteViews>> {
-        val cfg = WidgetSettings(context).get(widgetId)
+    fun sized(
+        context: Context, widgetId: Int, now: Long = System.currentTimeMillis(),
+        cfg: WidgetConfig = WidgetSettings(context).get(widgetId), interactive: Boolean = true,
+    ): List<Pair<SizeF, RemoteViews>> {
+        val units = AppSettings(context).units
         val theme = WidgetTheme.resolve(context, cfg)
         val place = cfg.place
         val forecast = WeatherCenter.store(context).loadForecast(place.key)?.let { WeatherRepository.savedForHour(it, now) }
-        val c = WidgetContent.build(context, place, forecast, now, DateFormat.is24HourFormat(context))
+        val is24 = when (units.hour) { HourFormat.AUTO -> DateFormat.is24HourFormat(context); HourFormat.H24 -> true; HourFormat.H12 -> false }
+        val c = WidgetContent.build(context, place, forecast, now, is24, units).let {
+            // Con "mi ubicación", un símbolo antes del nombre del lugar.
+            if (cfg.useLocation) it.copy(place = "⌖ ${it.place}", placeLine = "⌖ ${it.placeLine}") else it
+        }
         val dm = context.resources.displayMetrics
         val d = dm.density
         val icon = Painter.weatherIcon(c.condition, c.night, theme, Painter.dp(40f, d))
         val moon = Painter.moonDisc(c.moonLit, c.moonLitOnRight, theme, Painter.dp(40f, d))
         val arc = Painter.sunArc(c.today, now, theme, Painter.dp(180f, d), Painter.dp(60f, d), d)
-        val clicks = Clicks(context, widgetId)
-        return SPECS.map { spec -> SizeF(spec.minW, spec.minH) to one(context, spec, c, theme, icon, moon, arc, clicks) }
+        val clicks = if (interactive) Clicks(context, widgetId) else null
+        return SPECS.map { spec -> SizeF(spec.minW, spec.minH) to one(context, spec, c, theme, icon, moon, arc, clicks, cfg, units) }
     }
 
     private fun one(
         context: Context, spec: Spec, c: WidgetContent, theme: WidgetTheme,
-        icon: android.graphics.Bitmap, moon: android.graphics.Bitmap, arc: android.graphics.Bitmap, clicks: Clicks,
+        icon: android.graphics.Bitmap, moon: android.graphics.Bitmap, arc: android.graphics.Bitmap, clicks: Clicks?,
+        cfg: WidgetConfig, units: Units,
     ): RemoteViews {
         val v = RemoteViews(context.packageName, if (theme.darkText) spec.dark else spec.layout)
         paint(v, spec, theme)
@@ -93,11 +112,18 @@ object WidgetRenderer {
         if (R.id.moon in has) { v.setImageViewBitmap(R.id.moon, moon); v.setContentDescription(R.id.moon, c.describeMoon) }
         if (R.id.sun_arc in has) { v.setImageViewBitmap(R.id.sun_arc, arc); v.setContentDescription(R.id.sun_arc, c.describeSun) }
 
-        // Toques de fábrica: hora → alarmas, fecha → calendario, clima → app, ícono → actualizar.
-        v.setOnClickPendingIntent(R.id.clock, clicks.alarms)
-        v.setOnClickPendingIntent(if (R.id.date_long in has) R.id.date_long else R.id.date, clicks.calendar)
-        listOf(R.id.icon, R.id.temp, R.id.state, R.id.place_line).filter { it in has }.forEach { v.setOnClickPendingIntent(it, clicks.app) }
-        v.setOnClickPendingIntent(R.id.refresh, clicks.refresh)
+        if (units.hour != HourFormat.AUTO) {
+            val fmt = if (units.hour == HourFormat.H24) "H:mm" else "h:mm"
+            v.setCharSequence(R.id.clock, "setFormat12Hour", fmt)
+            v.setCharSequence(R.id.clock, "setFormat24Hour", fmt)
+        }
+        // Toques: de fábrica hora → alarmas, fecha → calendario, clima → app; la ruedita siempre actualiza.
+        if (clicks != null) {
+            clicks.of(cfg.tapClock)?.let { v.setOnClickPendingIntent(R.id.clock, it) }
+            clicks.of(cfg.tapDate)?.let { v.setOnClickPendingIntent(if (R.id.date_long in has) R.id.date_long else R.id.date, it) }
+            clicks.of(cfg.tapWeather)?.let { p -> listOf(R.id.icon, R.id.temp, R.id.state, R.id.place_line).filter { it in has }.forEach { v.setOnClickPendingIntent(it, p) } }
+            v.setOnClickPendingIntent(R.id.refresh, clicks.refresh)
+        }
         return v
     }
 
@@ -133,10 +159,15 @@ object WidgetRenderer {
         val app: PendingIntent = PendingIntent.getActivity(context, id * 10 + 1, appIntent, flags)
         val alarms: PendingIntent = PendingIntent.getActivity(context, id * 10 + 2, orApp(context, Intent(AlarmClock.ACTION_SHOW_ALARMS)), flags)
         val calendar: PendingIntent = PendingIntent.getActivity(context, id * 10 + 3,
-            orApp(context, Intent(Intent.ACTION_VIEW, Uri.parse("content://com.android.calendar/time/${System.currentTimeMillis()}"))), flags)
+            orApp(context, Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR)), flags)
         val refresh: PendingIntent = PendingIntent.getBroadcast(context, id * 10 + 4,
             Intent(context, ZondaWidgetProvider::class.java).setAction(ZondaWidgetProvider.ACTION_REFRESH)
                 .setComponent(ComponentName(context, ZondaWidgetProvider::class.java)), flags)
+
+        fun of(a: TapAction): PendingIntent? = when (a) {
+            TapAction.ALARMS -> alarms; TapAction.CALENDAR -> calendar; TapAction.APP -> app
+            TapAction.REFRESH -> refresh; TapAction.NONE -> null
+        }
     }
 
 }
