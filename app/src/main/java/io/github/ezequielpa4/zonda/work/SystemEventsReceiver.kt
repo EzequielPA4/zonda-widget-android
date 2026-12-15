@@ -13,6 +13,7 @@ class SystemEventsReceiver : BroadcastReceiver() {
             Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_DATE_CHANGED -> {
                 Scheduler.ensure(context)
                 ZondaWidgetProvider.updateAll(context)
+                ZondaWidgetProvider.scheduleMidnight(context)
             }
         }
     }

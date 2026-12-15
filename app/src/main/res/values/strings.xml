@@ -5,12 +5,42 @@
     <string name="app_tagline">Reloj y clima transparente</string>
 
     <string name="widget_description">Hora, fecha y clima en un solo bloque.</string>
-    <string name="widget_placeholder_place">Córdoba</string>
     <string name="widget_refresh">Actualizar el clima</string>
     <string name="widget_waiting">Buscando el clima…</string>
-    <string name="widget_temp_condition">%1$d° · %2$s</string>
-    <string name="widget_forecast_saved">Pronóstico guardado</string>
     <string name="widget_age_hours">Dato de hace %1$d h</string>
+
+    <string name="widget_forecast_short">%1$s (pronóstico)</string>
+
+    <!-- Los ocho datos -->
+    <string name="fact_wind">Viento</string>
+    <string name="fact_humidity">Humedad</string>
+    <string name="fact_feels">Sensación</string>
+    <string name="fact_visibility">Visibilidad</string>
+    <string name="fact_uv">Índice UV</string>
+    <string name="fact_pressure">Presión</string>
+    <string name="fact_dew">Rocío</string>
+    <string name="fact_rain_today">Lluvia hoy</string>
+    <string name="uv_low">Bajo</string>
+    <string name="uv_moderate">Moderado</string>
+    <string name="uv_high">Alto</string>
+    <string name="uv_very_high">Muy alto</string>
+    <string name="uv_extreme">Extremo</string>
+
+    <!-- Sol y luna -->
+    <string name="sun_title">Sol · %1$d h %2$d min</string>
+    <string name="sun_title_none">Sol</string>
+    <string name="sun_up">El sol está sobre el horizonte</string>
+    <string name="sun_down">El sol está bajo el horizonte</string>
+    <string name="sunrise">Amanece</string>
+    <string name="sunset">Anochece</string>
+    <string name="moon_new">Luna nueva</string>
+    <string name="moon_full">Llena</string>
+    <string name="moon_waxing">Creciente</string>
+    <string name="moon_waning">Menguante</string>
+    <string name="moon_full_on">Llena el %1$s</string>
+    <string name="moon_describe">Luna %1$s, %2$s iluminada</string>
+    <string name="moon_rise">Sale la luna</string>
+    <string name="moon_set">Se pone la luna</string>
 
     <!-- Condiciones del cielo -->
     <string name="cond_unknown">Sin dato</string>

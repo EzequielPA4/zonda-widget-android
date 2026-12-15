@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por herramientas/layouts-widget.js. No editar a mano. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="SpUsage,UseCompoundDrawables,DisableBaselineAlignment,HardcodedText,UselessLeaf,NestedWeights,UselessParent"
+    android:id="@android:id/background"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_glass_bg"
+    android:layoutDirection="ltr"
+    android:paddingStart="14dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="10dp">
+<TextClock
+    android:id="@+id/clock"
+    style="@style/W.Clock"
+    android:textSize="36dp"
+    android:text="12:44" />
+<TextView
+    android:id="@+id/date"
+    style="@style/W"
+    android:textSize="13dp"
+    android:text="Mar 15 dic"
+    android:layout_marginTop="2dp" />
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:layout_marginTop="4dp">
+<ImageView
+    android:id="@+id/icon"
+    style="@style/W.Icon"
+    android:layout_width="24dp"
+    android:layout_height="24dp"
+    android:src="@drawable/preview_sky"
+    android:contentDescription="@string/cond_clear" />
+<TextView
+    android:id="@+id/temp"
+    style="@style/W.Temp"
+    android:textSize="24dp"
+    android:text="27°C"
+    android:layout_marginStart="5dp" />
+<FrameLayout
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:layout_weight="1" />
+<ImageView
+    android:id="@+id/refresh"
+    style="@style/W.Icon"
+    android:layout_width="30dp"
+    android:layout_height="30dp"
+    android:src="@drawable/ic_refresh"
+    android:padding="6dp"
+    android:contentDescription="@string/widget_refresh" />
+</LinearLayout>
+<TextView
+    android:id="@+id/place_line"
+    style="@style/W.Soft"
+    android:textSize="12dp"
+    android:layout_width="match_parent"
+    android:text="Córdoba · 29° / 16°"
+    android:layout_marginTop="2dp" />
+</LinearLayout>
