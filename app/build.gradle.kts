@@ -15,9 +15,9 @@ android {
         minSdk = 31
         targetSdk = 37
         versionCode = 1
-        versionName = "0.3.0"
+        versionName = "0.3.1"
         // MET Norway exige un User-Agent que identifique la app y un contacto.
-        buildConfigField("String", "MET_USER_AGENT", "\"ZONDA/0.3.0 github.com/EzequielPA4/zonda\"")
+        buildConfigField("String", "MET_USER_AGENT", "\"ZONDA/0.3.1 github.com/EzequielPA4/zonda\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
