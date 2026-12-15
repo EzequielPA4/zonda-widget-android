@@ -102,4 +102,4 @@ Requiere JDK 17 y el SDK de Android con la plataforma 37. La versión firmada se
 
 Software libre bajo la [GNU General Public License versión 3](LICENSE): podés usarlo, estudiarlo, cambiarlo y compartirlo.
 
-<div align="center"><sub>Hecho en Córdoba, Argentina.</sub></div>
+<div align="center"><sub>Córdoba, Argentina.</sub></div>
