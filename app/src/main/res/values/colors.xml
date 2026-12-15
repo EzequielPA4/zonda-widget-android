@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vidrio ahumado, tomado de la referencia -->
+    <color name="glass_ink">#FFFFFFFF</color>
+    <color name="glass_soft">#FFE9DFD2</color>
+    <color name="glass_rim">#FFA08C72</color>
+    <color name="glass_1">#FF5C564C</color>
+    <color name="glass_3">#FF61461F</color>
+    <color name="glass_4">#FF29231B</color>
+    <color name="launcher_background">#FF4E5A80</color>
+</resources>
