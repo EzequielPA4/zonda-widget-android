@@ -58,6 +58,7 @@ import io.github.ezequielpa4.zonda.diag.Diagnostics
 import io.github.ezequielpa4.zonda.location.DeviceLocation
 import io.github.ezequielpa4.zonda.ui.Choice
 import io.github.ezequielpa4.zonda.ui.Labels
+import io.github.ezequielpa4.zonda.ui.PlacePicker
 import io.github.ezequielpa4.zonda.ui.WidgetPreview
 import io.github.ezequielpa4.zonda.ui.ZondaTheme
 import io.github.ezequielpa4.zonda.widget.ZondaWidgetProvider
@@ -154,6 +155,25 @@ private fun Home(go: (Screen) -> Unit) {
     Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.titleLarge)
     fun saveUnits(u: io.github.ezequielpa4.zonda.data.Units) {
         units = u; AppSettings(context).units = u; ZondaWidgetProvider.updateAll(context); round++
+    }
+    // El lugar, para todos los widgets a la vez (cada widget también se puede cambiar desde Editar).
+    Text(stringResource(R.string.settings_place), style = MaterialTheme.typography.labelLarge)
+    val first = remember(round) { WeatherCenter.widgetIds(context).firstOrNull()?.let { WidgetSettings(context).get(it) } }
+    var place by remember { mutableStateOf(first?.place ?: AppSettings(context).place) }
+    var mine by remember { mutableStateOf(first?.useLocation ?: AppSettings(context).useLocation) }
+    PlacePicker(place, mine) { p, m ->
+        place = p; mine = m
+        AppSettings(context).let { it.place = p; it.useLocation = m }
+        val ws = WidgetSettings(context)
+        WeatherCenter.widgetIds(context).forEach { id -> ws.set(id, ws.get(id).copy(place = p, useLocation = m)) }
+        ZondaWidgetProvider.updateAll(context)
+    }
+    // Se consulta el clima del lugar nuevo un momento después del último cambio.
+    LaunchedEffect(place.key) {
+        if (first != null && place.key != first.place.key) {
+            kotlinx.coroutines.delay(1_500)
+            reload(Trigger.APP_OPEN)
+        }
     }
     Text(stringResource(R.string.settings_temp), style = MaterialTheme.typography.labelLarge)
     Choice(Labels.TEMP, units.temp) { saveUnits(units.copy(temp = it)) }

@@ -140,7 +140,6 @@
     <string name="tap_on_clock">Al tocar la hora</string>
     <string name="tap_on_date">Al tocar la fecha</string>
     <string name="tap_on_weather">Al tocar el clima</string>
-    <string name="tap_refresh_fixed">La ruedita siempre actualiza.</string>
     <string name="tap_alarms">Alarmas</string>
     <string name="tap_calendar">Calendario</string>
     <string name="tap_app">Abrir ZONDA</string>

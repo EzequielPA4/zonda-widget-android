@@ -30,4 +30,15 @@ class AppSettings(context: Context) {
             runCatching { HourFormat.valueOf(prefs.getString("hour", null) ?: "AUTO") }.getOrDefault(HourFormat.AUTO),
         )
         set(u) = prefs.edit { putString("temp", u.temp.name); putString("wind", u.wind.name); putString("hour", u.hour.name) }
+
+    private val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+
+    /** El lugar elegido en el menú principal: lo usan todos los widgets y los que se coloquen después. */
+    var place: Place
+        get() = prefs.getString("place", null)?.let { runCatching { json.decodeFromString(Place.serializer(), it) }.getOrNull() } ?: DEFAULT_PLACE
+        set(p) = prefs.edit { putString("place", json.encodeToString(Place.serializer(), p)) }
+
+    var useLocation: Boolean
+        get() = prefs.getBoolean("use_location", false)
+        set(v) = prefs.edit { putBoolean("use_location", v) }
 }

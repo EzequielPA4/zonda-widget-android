@@ -34,4 +34,4 @@ El botón "Copiar informe" copia al portapapeles horarios, errores, la fuente en
 
 ## Contacto
 
-Dudas o problemas: https://github.com/EzequielPA4/zonda/issues
+Dudas o problemas: https://github.com/EzequielPA4/zonda-widget-android/issues

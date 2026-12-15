@@ -63,9 +63,10 @@
 
     <string name="about_title">Acerca de</string>
     <string name="about_body">Reloj, clima, sol y luna en un widget. Sin publicidad, sin cuentas, sin rastreo y sin compras. Software libre bajo la licencia GPL versión 3: podés usarlo, estudiarlo, cambiarlo y compartirlo.</string>
-    <string name="about_code_url" translatable="false">https://github.com/EzequielPA4/zonda</string>
+    <string name="about_code_url" translatable="false">https://github.com/EzequielPA4/zonda-widget-android</string>
     <string name="about_credits_title">Datos</string>
     <string name="about_credits">Clima: Open-Meteo.com (CC BY 4.0). Respaldo: MET Norway, Instituto Meteorológico de Noruega (CC BY 4.0). Localidades: GeoNames.org (CC BY 4.0). Sol y luna: cálculos propios en el teléfono.</string>
     <string name="about_privacy_title">Privacidad</string>
     <string name="about_privacy">Para pedir el clima se envían las coordenadas del lugar, redondeadas a dos decimales (unos 1 km), a Open-Meteo y, solo si falla, a MET Norway. Ellos reciben también la dirección IP del teléfono, como en toda conexión a internet. La ubicación es opcional y aproximada: se usa al abrir la app, se guarda solo la última en el teléfono y nunca se comparte con nadie más. El nombre del lugar sale de una lista que viene dentro de la app. No hay analítica ni publicidad.</string>
+    <string name="settings_place">Lugar de todos los widgets</string>
 </resources>

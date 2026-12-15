@@ -30,23 +30,44 @@ object DeviceLocation {
 
     fun enabled(context: Context) = context.getSystemService(LocationManager::class.java).isLocationEnabled
 
-    /** Ubicación actual aproximada, o la última conocida; null si no hay permiso o el teléfono no la da. */
+    private val PROVIDERS = listOf(LocationManager.FUSED_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER)
+
+    private fun newestKnown(lm: LocationManager): Location? = PROVIDERS.mapNotNull {
+        try { lm.getLastKnownLocation(it) } catch (e: SecurityException) { null } catch (e: IllegalArgumentException) { null }
+    }.maxByOrNull { it.elapsedRealtimeNanos }
+
+    private fun rounded(l: Location) = Place.of("", l.latitude, l.longitude).let { p -> p.latitude to p.longitude }
+
+    /** La última ubicación que el teléfono ya conoce: instantánea, sin encender nada. */
+    fun lastKnown(context: Context): Pair<Double, Double>? {
+        if (!granted(context)) return null
+        val lm = context.getSystemService(LocationManager::class.java)
+        if (!lm.isLocationEnabled) return null
+        return newestKnown(lm)?.let(::rounded)
+    }
+
+    /**
+     * Ubicación actual aproximada. Si el teléfono conoce una de los últimos 10 minutos, se usa esa;
+     * si no, se pide una nueva (hasta 10 segundos) y, si no llega, la última conocida.
+     * null si no hay permiso o el teléfono no la da.
+     */
     suspend fun current(context: Context): Pair<Double, Double>? {
         if (!granted(context)) return null
         val lm = context.getSystemService(LocationManager::class.java)
         if (!lm.isLocationEnabled) return null
-        val provider = listOf(LocationManager.FUSED_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER)
-            .firstOrNull { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) } ?: return null
+        newestKnown(lm)?.takeIf { (android.os.SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos) < 10 * 60_000_000_000L }
+            ?.let { return rounded(it) }
+        val provider = PROVIDERS.firstOrNull { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) } ?: return null
         val loc: Location? = try {
-            withTimeoutOrNull(15_000) {
+            withTimeoutOrNull(10_000) {
                 suspendCancellableCoroutine { cont ->
                     val cancel = CancellationSignal()
                     cont.invokeOnCancellation { cancel.cancel() }
                     lm.getCurrentLocation(provider, cancel, context.mainExecutor) { cont.resume(it) }
                 }
-            } ?: lm.getLastKnownLocation(provider)
+            } ?: newestKnown(lm)
         } catch (e: SecurityException) { null }
-        return loc?.let { Place.of("", it.latitude, it.longitude).let { p -> p.latitude to p.longitude } }
+        return loc?.let(::rounded)
     }
 
     /**

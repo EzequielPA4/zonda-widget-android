@@ -40,11 +40,13 @@ data class WidgetConfig(
 val DEFAULT_PLACE = Place.of("Córdoba", -31.4135, -64.1811, "Córdoba", "Argentina")
 
 class WidgetSettings(context: Context) {
+    private val app = AppSettings(context)
     private val prefs = context.getSharedPreferences("widgets", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
 
     fun get(id: Int): WidgetConfig =
-        prefs.getString("w$id", null)?.let { runCatching { json.decodeFromString<WidgetConfig>(it) }.getOrNull() } ?: WidgetConfig()
+        prefs.getString("w$id", null)?.let { runCatching { json.decodeFromString<WidgetConfig>(it) }.getOrNull() }
+            ?: WidgetConfig(place = app.place, useLocation = app.useLocation)
 
     fun set(id: Int, c: WidgetConfig) = prefs.edit { putString("w$id", json.encodeToString(WidgetConfig.serializer(), c)) }
     fun remove(id: Int) = prefs.edit { remove("w$id") }

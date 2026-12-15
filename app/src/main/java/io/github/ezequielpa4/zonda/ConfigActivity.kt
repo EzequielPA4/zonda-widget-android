@@ -62,6 +62,7 @@ import io.github.ezequielpa4.zonda.data.WidgetSettings
 import io.github.ezequielpa4.zonda.location.DeviceLocation
 import io.github.ezequielpa4.zonda.ui.Choice
 import io.github.ezequielpa4.zonda.ui.Labels
+import io.github.ezequielpa4.zonda.ui.PlacePicker
 import io.github.ezequielpa4.zonda.ui.WidgetPreview
 import io.github.ezequielpa4.zonda.ui.ZondaTheme
 import io.github.ezequielpa4.zonda.widget.WidgetRenderer
@@ -104,24 +105,6 @@ private fun ConfigScreen(widgetId: Int, onDone: (WidgetConfig) -> Unit) {
     val scope = rememberCoroutineScope()
     var cfg by remember { mutableStateOf(WidgetSettings(context).get(widgetId)) }
     var opacity by remember { mutableFloatStateOf(cfg.effectiveOpacity.toFloat()) }
-    var askLocation by remember { mutableStateOf(false) }
-    var locationNote by remember { mutableStateOf<String?>(null) }
-    val denied = stringResource(R.string.loc_denied)
-    val unavailable = stringResource(R.string.loc_unavailable)
-
-    fun useMyLocation() {
-        scope.launch {
-            val here = DeviceLocation.current(context)
-            if (here == null) { locationNote = unavailable; return@launch }
-            val near = withContext(Dispatchers.Default) { Localities.nearest(context, here.first, here.second) }
-            cfg = cfg.copy(useLocation = true, place = io.github.ezequielpa4.zonda.data.Place.of(
-                near?.name ?: "", here.first, here.second, near?.admin, near?.countryName()))
-            locationNote = null
-        }
-    }
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
-        if (ok) useMyLocation() else locationNote = denied
-    }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState())) {
         // Arriba, sobre el fondo de pantalla real: la vista previa grande y los temas.
@@ -171,21 +154,12 @@ private fun ConfigScreen(widgetId: Int, onDone: (WidgetConfig) -> Unit) {
                     onValueChangeFinished = { cfg = cfg.copy(opacity = opacity.roundToInt()) })
                 Text(stringResource(R.string.text_title), style = MaterialTheme.typography.titleSmall)
                 Choice(Labels.TEXT, cfg.text) { cfg = cfg.copy(text = it) }
-                Text(stringResource(R.string.text_hint), style = MaterialTheme.typography.bodySmall)
+                if (cfg.theme == ThemeId.TRANSPARENT && cfg.text == io.github.ezequielpa4.zonda.data.TextMode.AUTO)
+                    Text(stringResource(R.string.text_hint), style = MaterialTheme.typography.bodySmall)
 
                 HorizontalDivider()
                 Text(stringResource(R.string.place_title), style = MaterialTheme.typography.titleSmall)
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { cfg = cfg.copy(useLocation = false) }) {
-                    RadioButton(selected = !cfg.useLocation, onClick = { cfg = cfg.copy(useLocation = false) })
-                    Text(stringResource(R.string.place_fixed))
-                }
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { askLocation = true }) {
-                    RadioButton(selected = cfg.useLocation, onClick = { askLocation = true })
-                    Text(stringResource(R.string.place_mine))
-                }
-                locationNote?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
-                Text(stringResource(R.string.place_current, cfg.place.name.ifBlank { "—" }), style = MaterialTheme.typography.bodyMedium)
-                if (!cfg.useLocation) PlaceSearch { cfg = cfg.copy(place = it.toPlace(), useLocation = false) }
+                PlacePicker(cfg.place, cfg.useLocation) { p, mine -> cfg = cfg.copy(place = p, useLocation = mine) }
 
                 HorizontalDivider()
                 Text(stringResource(R.string.taps_title), style = MaterialTheme.typography.titleSmall)
@@ -195,7 +169,6 @@ private fun ConfigScreen(widgetId: Int, onDone: (WidgetConfig) -> Unit) {
                 Choice(Labels.TAP, cfg.tapDate) { cfg = cfg.copy(tapDate = it) }
                 Text(stringResource(R.string.tap_on_weather), style = MaterialTheme.typography.labelLarge)
                 Choice(Labels.TAP, cfg.tapWeather) { cfg = cfg.copy(tapWeather = it) }
-                Text(stringResource(R.string.tap_refresh_fixed), style = MaterialTheme.typography.bodySmall)
 
                 Button(onClick = { onDone(cfg.copy(opacity = opacity.roundToInt())) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     Text(stringResource(R.string.cfg_done))
@@ -204,44 +177,4 @@ private fun ConfigScreen(widgetId: Int, onDone: (WidgetConfig) -> Unit) {
         }
     }
 
-    if (askLocation) {
-        AlertDialog(
-            onDismissRequest = { askLocation = false },
-            text = { Text(stringResource(R.string.loc_explain)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    askLocation = false
-                    if (DeviceLocation.granted(context)) useMyLocation() else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-                }) { Text(stringResource(R.string.loc_continue)) }
-            },
-            dismissButton = { TextButton(onClick = { askLocation = false }) { Text(stringResource(R.string.cancel)) } },
-        )
-    }
-}
-
-/** Búsqueda de localidad: filtra mientras se escribe, sobre la lista que viene en la app. */
-@Composable
-fun PlaceSearch(onPick: (Localities.Entry) -> Unit) {
-    val context = LocalContext.current
-    var query by remember { mutableStateOf("") }
-    var results by remember { mutableStateOf<List<Localities.Entry>>(emptyList()) }
-    var searching by remember { mutableStateOf(false) }
-    // La lista se carga apenas se abre la pantalla, así la primera búsqueda es inmediata.
-    LaunchedEffect(Unit) { withContext(Dispatchers.Default) { Localities.load(context) } }
-    LaunchedEffect(query) {
-        searching = true
-        results = withContext(Dispatchers.Default) { Localities.search(context, query, 12) }
-        searching = false
-    }
-    OutlinedTextField(
-        value = query, onValueChange = { query = it }, singleLine = true,
-        label = { Text(stringResource(R.string.place_search)) }, modifier = Modifier.fillMaxWidth(),
-    )
-    if (query.length >= 2 && results.isEmpty() && !searching) Text(stringResource(R.string.place_none), style = MaterialTheme.typography.bodySmall)
-    results.forEach { e ->
-        Text(
-            e.label(), style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { onPick(e); query = "" }.padding(vertical = 10.dp, horizontal = 4.dp),
-        )
-    }
 }
