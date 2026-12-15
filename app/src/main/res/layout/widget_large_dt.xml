@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por herramientas/layouts-widget.js. No editar a mano. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="SpUsage,UseCompoundDrawables,DisableBaselineAlignment,HardcodedText,UselessLeaf,NestedWeights,UselessParent"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr">
+<ImageView
+    android:id="@+id/bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scaleType="fitXY"
+    android:src="@drawable/widget_glass_bg"
+    android:importantForAccessibility="no" />
+<LinearLayout
+    android:id="@+id/content"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical">
+<TextView
+    android:id="@+id/date_long"
+    style="@style/WD"
+    android:textSize="15dp"
+    android:text="Martes 15 de diciembre"
+    android:layout_width="0dp"
+    android:layout_weight="1" />
+<ImageView
+    android:id="@+id/refresh"
+    style="@style/WD.Icon"
+    android:layout_width="32dp"
+    android:layout_height="32dp"
+    android:src="@drawable/ic_refresh"
+    android:padding="6dp"
+    android:contentDescription="@string/widget_refresh" />
+</LinearLayout>
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical">
+<TextClock
+    android:id="@+id/clock"
+    style="@style/WD.Clock"
+    android:textSize="60dp"
+    android:text="12:44" />
+<FrameLayout
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:layout_weight="1" />
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="end">
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical">
+<ImageView
+    android:id="@+id/icon"
+    style="@style/WD.Icon"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:src="@drawable/preview_sky"
+    android:contentDescription="@string/cond_clear" />
+<TextView
+    android:id="@+id/temp"
+    style="@style/WD.Temp"
+    android:textSize="32dp"
+    android:text="27°C"
+    android:layout_marginStart="6dp" />
+</LinearLayout>
+<TextView
+    android:id="@+id/state"
+    style="@style/WD"
+    android:textSize="14dp"
+    android:text="Despejado"
+    android:layout_marginTop="4dp" />
+<TextView
+    android:id="@+id/place_line"
+    style="@style/WD.Soft"
+    android:textSize="12dp"
+    android:text="Córdoba · 29° / 16°"
+    android:maxWidth="170dp"
+    android:layout_marginTop="4dp" />
+</LinearLayout>
+</LinearLayout>
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1" />
+<LinearLayout
+    android:id="@+id/pane_grid"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/widget_glass_pane"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="top">
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1.4">
+<TextView
+    android:id="@+id/f1_label"
+    style="@style/WD.Label"
+    android:textSize="12dp"
+    android:text="Viento NE" />
+<TextView
+    android:id="@+id/f1_value"
+    style="@style/WD.Value"
+    android:textSize="15dp"
+    android:text="7 km/h ↙" />
+</LinearLayout>
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1.05">
+<TextView
+    android:id="@+id/f2_label"
+    style="@style/WD.Label"
+    android:textSize="12dp"
+    android:text="Humedad" />
+<TextView
+    android:id="@+id/f2_value"
+    style="@style/WD.Value"
+    android:textSize="15dp"
+    android:text="50 %" />
+</LinearLayout>
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="0.95">
+<TextView
+    android:id="@+id/f3_label"
+    style="@style/WD.Label"
+    android:textSize="12dp"
+    android:text="Sensación" />
+<TextView
+    android:id="@+id/f3_value"
+    style="@style/WD.Value"
+    android:textSize="15dp"
+    android:text="30°" />
+</LinearLayout>
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="0.98">
+<TextView
+    android:id="@+id/f4_label"
+    style="@style/WD.Label"
+    android:textSize="12dp"
+    android:text="Visibilidad" />
+<TextView
+    android:id="@+id/f4_value"
+    style="@style/WD.Value"
+    android:textSize="15dp"
+    android:text="+10 km" />
+</LinearLayout>
+</LinearLayout>
+<FrameLayout
+    android:layout_width="0dp"
+    android:layout_height="12dp" />
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="top">
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1.4">
+<TextView
+    android:id="@+id/f5_label"
+    style="@style/WD.Label"
+    android:textSize="12dp"
+    android:text="Índice UV" />
+<TextView
+    android:id="@+id/f5_value"
+    style="@style/WD.Value"
+    android:textSize="15dp"
+    android:text="7 · Alto" />
+</LinearLayout>
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1.05">
+<TextView
+    android:id="@+id/f6_label"
+    style="@style/WD.Label"
+    android:textSize="12dp"
+    android:text="Presión" />
+<TextView
+    android:id="@+id/f6_value"
+    style="@style/WD.Value"
+    android:textSize="15dp"
+    android:text="1014 hPa" />
+</LinearLayout>
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="0.95">
+<TextView
+    android:id="@+id/f7_label"
+    style="@style/WD.Label"
+    android:textSize="12dp"
+    android:text="Rocío" />
+<TextView
+    android:id="@+id/f7_value"
+    style="@style/WD.Value"
+    android:textSize="15dp"
+    android:text="15°" />
+</LinearLayout>
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="0.98">
+<TextView
+    android:id="@+id/f8_label"
+    style="@style/WD.Label"
+    android:textSize="12dp"
+    android:text="Lluvia hoy" />
+<TextView
+    android:id="@+id/f8_value"
+    style="@style/WD.Value"
+    android:textSize="15dp"
+    android:text="6 %" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1" />
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="top">
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:id="@+id/pane_sun"
+    android:layout_weight="1"
+    android:background="@drawable/widget_glass_pane"
+    android:padding="12dp"
+    android:layout_marginEnd="5dp">
+<TextView
+    android:id="@+id/sun_title"
+    style="@style/WD.Soft"
+    android:textSize="12dp"
+    android:text="Sol · 14 h 11 min" />
+<ImageView
+    android:id="@+id/sun_arc"
+    style="@style/WD.Icon"
+    android:layout_width="match_parent"
+    android:layout_height="50dp"
+    android:layout_marginTop="6dp"
+    android:src="@drawable/preview_arc"
+    android:contentDescription="@string/sun_up" />
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:layout_marginTop="4dp">
+<TextView
+    android:id="@+id/rise"
+    style="@style/WD"
+    android:textSize="12dp"
+    android:text="↑ 6:06"
+    android:contentDescription="@string/sunrise" />
+<FrameLayout
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:layout_weight="1" />
+<TextView
+    android:id="@+id/set"
+    style="@style/WD"
+    android:textSize="12dp"
+    android:text="↓ 20:17"
+    android:contentDescription="@string/sunset" />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:id="@+id/pane_moon"
+    android:layout_weight="1"
+    android:background="@drawable/widget_glass_pane"
+    android:padding="12dp"
+    android:layout_marginStart="5dp">
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical">
+<ImageView
+    android:id="@+id/moon"
+    style="@style/WD.Icon"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
+    android:src="@drawable/preview_moon"
+    android:contentDescription="@string/moon_waxing" />
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="10dp">
+<TextView
+    android:id="@+id/moon_pct"
+    style="@style/WD"
+    android:textSize="16dp"
+    android:text="34 %" />
+<TextView
+    android:id="@+id/moon_phase"
+    style="@style/WD.Soft"
+    android:textSize="12dp"
+    android:text="Creciente"
+    android:layout_marginTop="3dp" />
+</LinearLayout>
+</LinearLayout>
+<TextView
+    android:id="@+id/moon_full"
+    style="@style/WD.Soft"
+    android:textSize="12dp"
+    android:text="Llena el 23 dic"
+    android:layout_marginTop="8dp" />
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:layout_marginTop="8dp">
+<TextView
+    android:id="@+id/moon_rise"
+    style="@style/WD"
+    android:textSize="12dp"
+    android:text="↑ 11:44"
+    android:contentDescription="@string/moon_rise" />
+<TextView
+    android:id="@+id/moon_set"
+    style="@style/WD"
+    android:textSize="12dp"
+    android:text="↓ 0:13"
+    android:layout_marginStart="10dp"
+    android:contentDescription="@string/moon_set" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</FrameLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bordó: degradé de bordó a azul noche. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="315" android:startColor="#FF6B1E33" android:centerColor="#FF3A1A33" android:endColor="#FF121A33" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+    <stroke android:width="1.5dp" android:color="#FF8C4A5E" />
+</shape>

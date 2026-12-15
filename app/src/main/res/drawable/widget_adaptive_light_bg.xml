@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptable con texto oscuro: los mismos colores del sistema, en tonos claros. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="315" android:startColor="@android:color/system_accent2_50" android:endColor="@android:color/system_neutral1_100" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+    <stroke android:width="1dp" android:color="@android:color/system_accent1_200" />
+</shape>

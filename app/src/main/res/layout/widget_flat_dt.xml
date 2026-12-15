@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por herramientas/layouts-widget.js. No editar a mano. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="SpUsage,UseCompoundDrawables,DisableBaselineAlignment,HardcodedText,UselessLeaf,NestedWeights,UselessParent"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr">
+<ImageView
+    android:id="@+id/bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scaleType="fitXY"
+    android:src="@drawable/widget_glass_bg"
+    android:importantForAccessibility="no" />
+<LinearLayout
+    android:id="@+id/content"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="16dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp"
+    android:gravity="center_vertical">
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical">
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+<TextClock
+    android:id="@+id/clock"
+    style="@style/WD.Clock"
+    android:textSize="34dp"
+    android:text="12:44" />
+<TextView
+    android:id="@+id/date"
+    style="@style/WD.Soft"
+    android:textSize="12dp"
+    android:text="Mar 15 dic" />
+</LinearLayout>
+<FrameLayout
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:layout_weight="1" />
+<ImageView
+    android:id="@+id/icon"
+    style="@style/WD.Icon"
+    android:layout_width="32dp"
+    android:layout_height="32dp"
+    android:src="@drawable/preview_sky"
+    android:contentDescription="@string/cond_clear" />
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:gravity="end">
+<TextView
+    android:id="@+id/temp"
+    style="@style/WD.Temp"
+    android:textSize="26dp"
+    android:text="27°C" />
+<TextView
+    android:id="@+id/place_line"
+    style="@style/WD.Soft"
+    android:textSize="12dp"
+    android:text="Córdoba · 29° / 16°"
+    android:maxWidth="150dp" />
+</LinearLayout>
+<ImageView
+    android:id="@+id/refresh"
+    style="@style/WD.Icon"
+    android:layout_width="32dp"
+    android:layout_height="32dp"
+    android:src="@drawable/ic_refresh"
+    android:padding="6dp"
+    android:contentDescription="@string/widget_refresh" />
+</LinearLayout>
+</LinearLayout>
+</FrameLayout>

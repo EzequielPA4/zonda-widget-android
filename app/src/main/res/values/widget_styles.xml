@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="SpUsage">
-    <!-- Textos del widget. Los números grandes van en dp para que la letra grande del sistema no los desborde. -->
+    <!-- Textos del widget, en dp: el texto acompaña al tamaño del widget y no a la letra del sistema.
+         W es texto claro con sombra oscura suave; WD es texto oscuro con sombra clara.
+         La sombra no se puede cambiar desde el código en un widget, por eso hay dos familias de estilos. -->
     <style name="W">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -9,30 +11,37 @@
         <item name="android:ellipsize">end</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:fontFamily">sans-serif</item>
+        <item name="android:shadowColor">#73000000</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:shadowDy">1</item>
     </style>
-    <style name="W.Soft">
-        <item name="android:textColor">@color/glass_soft</item>
-        <item name="android:textSize">12dp</item>
-    </style>
+    <style name="W.Soft"><item name="android:textColor">@color/glass_soft</item><item name="android:textSize">12dp</item></style>
     <style name="W.Clock">
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:format12Hour">h:mm</item>
         <item name="android:format24Hour">H:mm</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
-    <style name="W.Temp">
-        <item name="android:fontFamily">sans-serif</item>
+    <style name="W.Temp"><item name="android:fontFamily">sans-serif</item></style>
+    <style name="W.Label"><item name="android:textColor">@color/glass_soft</item><item name="android:textSize">12dp</item></style>
+    <style name="W.Value"><item name="android:textSize">14dp</item><item name="android:layout_marginTop">3dp</item></style>
+    <style name="W.Icon"><item name="android:scaleType">fitCenter</item><item name="android:importantForAccessibility">yes</item></style>
+
+    <style name="WD" parent="W">
+        <item name="android:textColor">#FF1B1F27</item>
+        <item name="android:shadowColor">#8CFFFFFF</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:shadowDy">0.5</item>
     </style>
-    <style name="W.Label">
-        <item name="android:textColor">@color/glass_soft</item>
-        <item name="android:textSize">12dp</item>
+    <style name="WD.Soft"><item name="android:textColor">#FF3F4652</item><item name="android:textSize">12dp</item></style>
+    <style name="WD.Clock">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:format12Hour">h:mm</item>
+        <item name="android:format24Hour">H:mm</item>
+        <item name="android:letterSpacing">-0.02</item>
     </style>
-    <style name="W.Value">
-        <item name="android:textSize">14dp</item>
-        <item name="android:layout_marginTop">3dp</item>
-    </style>
-    <style name="W.Icon">
-        <item name="android:scaleType">fitCenter</item>
-        <item name="android:importantForAccessibility">yes</item>
-    </style>
+    <style name="WD.Temp"><item name="android:fontFamily">sans-serif</item></style>
+    <style name="WD.Label"><item name="android:textColor">#FF3F4652</item><item name="android:textSize">12dp</item></style>
+    <style name="WD.Value"><item name="android:textSize">14dp</item><item name="android:layout_marginTop">3dp</item></style>
+    <style name="WD.Icon"><item name="android:scaleType">fitCenter</item><item name="android:importantForAccessibility">yes</item></style>
 </resources>

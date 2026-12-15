@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Generado por herramientas/layouts-widget.js. No editar a mano. -->
-<LinearLayout
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="SpUsage,UseCompoundDrawables,DisableBaselineAlignment,HardcodedText,UselessLeaf,NestedWeights,UselessParent"
     android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr">
+<ImageView
+    android:id="@+id/bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scaleType="fitXY"
+    android:src="@drawable/widget_glass_bg"
+    android:importantForAccessibility="no" />
+<LinearLayout
+    android:id="@+id/content"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_glass_bg"
-    android:layoutDirection="ltr"
     android:padding="16dp">
 <TextClock
     android:id="@+id/clock"
@@ -181,6 +191,7 @@
 </LinearLayout>
 </LinearLayout>
 <FrameLayout
+    android:id="@+id/divider"
     android:layout_width="match_parent"
     android:layout_height="1dp"
     android:background="@color/glass_rim"
@@ -218,3 +229,4 @@
 </LinearLayout>
 </LinearLayout>
 </LinearLayout>
+</FrameLayout>

@@ -21,7 +21,9 @@ object WeatherConfig {
     const val SELF_HEAL_AFTER_MS = 3 * 3_600_000L
     /** Cuánto se guarda del pronóstico por hora. */
     const val KEEP_FORECAST_HOURS = 72
-    /** Al tocar refrescar, si el dato tiene menos de esto se muestra lo guardado sin consultar. */
+    /** Consultas del día en que refrescar es libre. Desde ahí rige [MANUAL_MIN_AGE_MS]. */
+    const val MANUAL_FREE_CALLS = 32
+    /** Pasadas las consultas libres, al tocar refrescar con un dato más nuevo que esto se muestra lo guardado. */
     const val MANUAL_MIN_AGE_MS = 10 * 60_000L
     /** Tope de consultas a proveedores por teléfono y por día (cada reintento cuenta). */
     const val DAILY_CALL_CAP = 72

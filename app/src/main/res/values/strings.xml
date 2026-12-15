@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- El nombre de la app vive solo acá. Todo lo demás lo referencia. -->
-    <string name="app_name" translatable="false">ZONDA</string>
+    <string name="app_name" translatable="false">ZONDA widget</string>
     <string name="app_tagline">Reloj y clima transparente</string>
 
     <string name="widget_description">Hora, fecha y clima en un solo bloque.</string>

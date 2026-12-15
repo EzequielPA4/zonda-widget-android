@@ -50,7 +50,9 @@ object WeatherCenter {
         val places = places(ctx)
         val now = System.currentTimeMillis()
         val status = store(ctx).loadStatus()
-        val manualTooSoon = trigger == Trigger.MANUAL_REFRESH &&
+        val today = java.time.LocalDate.now().let { it.year * 10000 + it.monthValue * 100 + it.dayOfMonth }
+        val callsToday = if (status.callsDay == today) status.callsToday else 0
+        val manualTooSoon = trigger == Trigger.MANUAL_REFRESH && callsToday >= WeatherConfig.MANUAL_FREE_CALLS &&
             status.lastSuccessAt?.let { now - it < WeatherConfig.MANUAL_MIN_AGE_MS } == true
         // Al abrir la app no se vuelve a consultar si el dato tiene menos de 15 minutos.
         val openFresh = trigger == Trigger.APP_OPEN &&
