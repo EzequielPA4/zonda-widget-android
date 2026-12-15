@@ -83,7 +83,8 @@ private fun ZondaApp() {
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.displaySmall)
                 Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.titleMedium)
                 forecast?.let { f -> NowCard(f) }
-                Text(stringResource(R.string.home_add_widget), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.widgets_title), style = MaterialTheme.typography.titleLarge)
+                ThemeSection()
                 Text(stringResource(R.string.diag_title), style = MaterialTheme.typography.titleLarge)
                 report?.rows?.forEach { (k, v) ->
                     Column {

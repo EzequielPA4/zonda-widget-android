@@ -46,7 +46,24 @@ class CapturasTest {
     /** Letra grande del sistema (130 %): nada debe quedar cortado ni encimado. */
     @Test fun captureWithLargeFont() { org.robolectric.RuntimeEnvironment.setFontScale(1.3f); capture("vidrio-letra130", 1.3f) }
 
-    private fun capture(prefix: String, @Suppress("UNUSED_PARAMETER") scale: Float) {
+    /** Los seis temas, con texto automático, en tres tamaños y sobre los tres fondos. */
+    @Test fun captureThemes() {
+        for (t in io.github.ezequielpa4.zonda.data.ThemeId.entries) {
+            io.github.ezequielpa4.zonda.data.WidgetSettings(ctx).set(0, io.github.ezequielpa4.zonda.data.WidgetConfig(theme = t))
+            capture("tema-" + t.name.lowercase(), 1f, listOf("claro", "oscuro", "detalle"), setOf("chico", "ancho", "grande"))
+        }
+        // Transparente con texto oscuro forzado y con 40 % de velo.
+        io.github.ezequielpa4.zonda.data.WidgetSettings(ctx).set(0, io.github.ezequielpa4.zonda.data.WidgetConfig(
+            theme = io.github.ezequielpa4.zonda.data.ThemeId.TRANSPARENT, text = io.github.ezequielpa4.zonda.data.TextMode.DARK))
+        capture("tema-transparent-oscuro", 1f, listOf("claro", "oscuro", "detalle"), setOf("chico", "ancho", "grande"))
+        io.github.ezequielpa4.zonda.data.WidgetSettings(ctx).set(0, io.github.ezequielpa4.zonda.data.WidgetConfig(
+            theme = io.github.ezequielpa4.zonda.data.ThemeId.TRANSPARENT, opacity = 40))
+        capture("tema-transparent-40", 1f, listOf("claro", "oscuro", "detalle"), setOf("chico", "ancho", "grande"))
+    }
+
+    private fun capture(prefix: String, @Suppress("UNUSED_PARAMETER") scale: Float,
+                        bgs: List<String> = if (prefix == "vidrio") listOf("claro", "oscuro", "detalle") else listOf("detalle"),
+                        only: Set<String>? = null) {
         val now = LocalDateTime.parse("2026-12-15T11:07").atZone(zone).toInstant().toEpochMilli()
         val json = javaClass.classLoader!!.getResource("open_meteo_cordoba.json")!!.readText()
         val f = OpenMeteoSource { _, _ -> error("") }.parse(Json.parseToJsonElement(json).jsonObject, DEFAULT_PLACE, now)
@@ -54,13 +71,13 @@ class CapturasTest {
         val out = File("build/capturas").apply { mkdirs() }
         val d = ctx.resources.displayMetrics.density
         val views = WidgetRenderer.sized(ctx, 0, now)
-        for ((name, wh) in sizes) {
+        for ((name, wh) in sizes.filter { only == null || it.first in only }) {
             val (wDp, hDp) = wh
             // Android usa el diseño más grande cuyo mínimo entra en el espacio.
             val chosen = views.filter { it.first.width <= wDp && it.first.height <= hDp }
                 .maxByOrNull { it.first.width * it.first.height } ?: views.first()
             val w = (wDp * d).toInt(); val h = (hDp * d).toInt()
-            for (bg in if (prefix == "vidrio") listOf("claro", "oscuro", "detalle") else listOf("detalle")) {
+            for (bg in bgs) {
                 val frame = FrameLayout(ctx)
                 val v: View = chosen.second.apply(ctx, frame)
                 frame.addView(v, FrameLayout.LayoutParams(w, h))

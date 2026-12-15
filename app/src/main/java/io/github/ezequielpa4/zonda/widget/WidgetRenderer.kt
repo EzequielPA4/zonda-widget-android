@@ -22,15 +22,16 @@ import io.github.ezequielpa4.zonda.data.WidgetSettings
 object WidgetRenderer {
 
     /** Diseño, tamaño mínimo en dp desde el que se usa, y cuántos de los ocho datos muestra. */
-    private data class Spec(val layout: Int, val minW: Float, val minH: Float, val facts: Int)
+    /** [dark] es el mismo diseño con texto oscuro y sombra clara; [name] sirve para buscar sus textos en [WidgetIds]. */
+    private data class Spec(val layout: Int, val dark: Int, val name: String, val minW: Float, val minH: Float, val facts: Int)
 
     private val SPECS = listOf(
-        Spec(R.layout.widget_mini, 100f, 100f, 0),
-        Spec(R.layout.widget_small, 100f, 210f, 2),
-        Spec(R.layout.widget_flat, 250f, 60f, 0),
-        Spec(R.layout.widget_wide, 250f, 165f, 8),
-        Spec(R.layout.widget_tall, 100f, 280f, 4),
-        Spec(R.layout.widget_large, 250f, 330f, 8),
+        Spec(R.layout.widget_mini, R.layout.widget_mini_dt, "widget_mini", 100f, 100f, 0),
+        Spec(R.layout.widget_small, R.layout.widget_small_dt, "widget_small", 100f, 210f, 2),
+        Spec(R.layout.widget_flat, R.layout.widget_flat_dt, "widget_flat", 250f, 60f, 0),
+        Spec(R.layout.widget_wide, R.layout.widget_wide_dt, "widget_wide", 250f, 165f, 8),
+        Spec(R.layout.widget_tall, R.layout.widget_tall_dt, "widget_tall", 100f, 280f, 4),
+        Spec(R.layout.widget_large, R.layout.widget_large_dt, "widget_large", 250f, 330f, 8),
     )
 
     private val FACT_IDS = listOf(
@@ -43,8 +44,9 @@ object WidgetRenderer {
 
     /** Los cinco diseños con el tamaño desde el que se usa cada uno. */
     fun sized(context: Context, widgetId: Int, now: Long = System.currentTimeMillis()): List<Pair<SizeF, RemoteViews>> {
-        val theme = WidgetTheme.SMOKED_GLASS
-        val place = WidgetSettings(context).get(widgetId).place
+        val cfg = WidgetSettings(context).get(widgetId)
+        val theme = WidgetTheme.resolve(context, cfg)
+        val place = cfg.place
         val forecast = WeatherCenter.store(context).loadForecast(place.key)?.let { WeatherRepository.savedForHour(it, now) }
         val c = WidgetContent.build(context, place, forecast, now, DateFormat.is24HourFormat(context))
         val dm = context.resources.displayMetrics
@@ -53,14 +55,15 @@ object WidgetRenderer {
         val moon = Painter.moonDisc(c.moonLit, c.moonLitOnRight, theme, Painter.dp(40f, d))
         val arc = Painter.sunArc(c.today, now, theme, Painter.dp(180f, d), Painter.dp(60f, d), d)
         val clicks = Clicks(context, widgetId)
-        return SPECS.map { spec -> SizeF(spec.minW, spec.minH) to one(context, spec, c, icon, moon, arc, clicks) }
+        return SPECS.map { spec -> SizeF(spec.minW, spec.minH) to one(context, spec, c, theme, icon, moon, arc, clicks) }
     }
 
     private fun one(
-        context: Context, spec: Spec, c: WidgetContent,
+        context: Context, spec: Spec, c: WidgetContent, theme: WidgetTheme,
         icon: android.graphics.Bitmap, moon: android.graphics.Bitmap, arc: android.graphics.Bitmap, clicks: Clicks,
     ): RemoteViews {
-        val v = RemoteViews(context.packageName, spec.layout)
+        val v = RemoteViews(context.packageName, if (theme.darkText) spec.dark else spec.layout)
+        paint(v, spec, theme)
         val has = when (spec.layout) {
             R.layout.widget_mini, R.layout.widget_small -> setOf(R.id.date, R.id.icon, R.id.temp, R.id.place_line)
             R.layout.widget_flat -> setOf(R.id.date, R.id.icon, R.id.temp, R.id.place_line)
@@ -96,6 +99,28 @@ object WidgetRenderer {
         listOf(R.id.icon, R.id.temp, R.id.state, R.id.place_line).filter { it in has }.forEach { v.setOnClickPendingIntent(it, clicks.app) }
         v.setOnClickPendingIntent(R.id.refresh, clicks.refresh)
         return v
+    }
+
+    /** Tema: fondo con su opacidad, paneles y color de cada texto. */
+    private fun paint(v: RemoteViews, spec: Spec, theme: WidgetTheme) {
+        v.setImageViewResource(R.id.bg, theme.background)
+        v.setInt(R.id.bg, "setImageAlpha", theme.backgroundAlpha)
+        val panes = when (spec.layout) {
+            R.layout.widget_wide -> listOf(R.id.pane_grid)
+            R.layout.widget_large -> listOf(R.id.pane_grid, R.id.pane_sun, R.id.pane_moon)
+            else -> emptyList()
+        }
+        panes.forEach { v.setInt(it, "setBackgroundResource", theme.pane) }
+        if (spec.layout == R.layout.widget_tall) v.setInt(R.id.divider, "setBackgroundColor", theme.rim)
+        v.setInt(R.id.refresh, "setColorFilter", theme.ink)
+        val ids = WidgetIds.BY_LAYOUT.getValue(spec.name)
+        if (theme.inkRes != 0) {
+            ids.ink.forEach { v.setColorStateList(it, "setTextColor", theme.inkRes) }
+            ids.soft.forEach { v.setColorStateList(it, "setTextColor", theme.softRes) }
+        } else {
+            ids.ink.forEach { v.setTextColor(it, theme.ink) }
+            ids.soft.forEach { v.setTextColor(it, theme.soft) }
+        }
     }
 
     /** Las acciones de los toques. Si el teléfono no tiene app para un destino, se abre ZONDA. */
