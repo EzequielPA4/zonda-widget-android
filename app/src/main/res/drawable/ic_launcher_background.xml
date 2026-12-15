@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por diseno/icono-app/icono-final.js. No editar a mano. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0H108V108H0Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108"><item android:offset="0" android:color="#FF33498A"/><item android:offset="0.55" android:color="#FF6A4F7E"/><item android:offset="1" android:color="#FFF28A3C"/></gradient></aapt:attr></path>
+    <path android:pathData="M0,66C8,60 18,60 26,65C30,57 42,57 46,66C49,64 54,64 57,67L57,108L0,108Z M54,74C59,66 71,65 77,71C82,64 96,63 108,69L108,108L54,108Z" android:fillAlpha="0.75"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="70" android:endX="108" android:endY="108"><item android:offset="0" android:color="#FF8E86BC"/><item android:offset="0.5" android:color="#FFB98AA0"/><item android:offset="1" android:color="#FFF6B07A"/></gradient></aapt:attr></path>
+    <path android:pathData="M0,78C8,72 19,72 25,79C31,72 43,72 48,80C55,74 67,74 71,81C77,75 90,73 98,79C102,77 105,77 108,78L108,108L0,108Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="70" android:endX="108" android:endY="108"><item android:offset="0" android:color="#FF8E86BC"/><item android:offset="0.5" android:color="#FFB98AA0"/><item android:offset="1" android:color="#FFF6B07A"/></gradient></aapt:attr></path>
+</vector>
