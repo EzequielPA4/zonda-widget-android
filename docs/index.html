@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZONDA widget: reloj y clima para Android, gratis y sin publicidad</title>
+
+<!-- SEO -->
+<meta name="description" content="Widget de hora y clima para la pantalla de inicio de Android: temperatura, pronóstico, sol y luna en un solo bloque. Gratis, sin publicidad, sin cuentas y sin rastreo.">
+<link rel="canonical" href="https://ezequielpa4.github.io/zonda-widget-android/">
+<link rel="alternate" hreflang="es-AR" href="https://ezequielpa4.github.io/zonda-widget-android/">
+<link rel="alternate" hreflang="x-default" href="https://ezequielpa4.github.io/zonda-widget-android/">
+<meta name="author" content="EzequielPA4">
+
+<!-- Robots -->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="googlebot" content="index, follow, max-image-preview:large">
+
+<!-- Mobile UI -->
+<meta name="theme-color" content="#1c2550">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZONDA widget">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://ezequielpa4.github.io/zonda-widget-android/">
+<meta property="og:title" content="ZONDA widget: reloj y clima para Android">
+<meta property="og:description" content="Hora, clima, sol y luna en tu pantalla de inicio. Gratis, sin publicidad y sin rastreo.">
+<meta property="og:image" content="https://ezequielpa4.github.io/zonda-widget-android/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El widget ZONDA mostrando hora, clima, sol y luna">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZONDA widget: reloj y clima para Android">
+<meta name="twitter:description" content="Hora, clima, sol y luna en tu pantalla de inicio. Gratis, sin publicidad y sin rastreo.">
+<meta name="twitter:image" content="https://ezequielpa4.github.io/zonda-widget-android/img/compartir.jpg">
+
+<!-- Favicon -->
+<link rel="icon" href="favicon.ico" sizes="32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+
+<!-- Performance: la imagen principal se pide primero -->
+<link rel="preload" as="image" href="img/widget-grande.png" fetchpriority="high">
+
+<!-- Datos estructurados -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ezequielpa4.github.io/zonda-widget-android/#sitio",
+      "url": "https://ezequielpa4.github.io/zonda-widget-android/",
+      "name": "ZONDA widget",
+      "inLanguage": "es-AR"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://ezequielpa4.github.io/zonda-widget-android/#app",
+      "name": "ZONDA widget",
+      "alternateName": "ZONDA: reloj y clima transparente",
+      "description": "Widget para la pantalla de inicio de Android con hora, fecha, clima, ocho datos del tiempo, arco del sol y fase de la luna. Seis temas, varios tamaños, sin publicidad y sin rastreo.",
+      "url": "https://ezequielpa4.github.io/zonda-widget-android/",
+      "downloadUrl": "https://github.com/EzequielPA4/zonda-widget-android/raw/main/descargas/zonda-widget.apk",
+      "installUrl": "https://github.com/EzequielPA4/zonda-widget-android/raw/main/descargas/zonda-widget.apk",
+      "operatingSystem": "Android 12 o superior",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Clima",
+      "softwareVersion": "1.0.0",
+      "datePublished": "2026-12-15",
+      "fileSize": "3.7MB",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "image": "https://ezequielpa4.github.io/zonda-widget-android/img/icono-512.png",
+      "screenshot": [
+        "https://ezequielpa4.github.io/zonda-widget-android/img/captura-inicio.jpg",
+        "https://ezequielpa4.github.io/zonda-widget-android/img/captura-temas.jpg",
+        "https://ezequielpa4.github.io/zonda-widget-android/img/captura-busqueda.jpg"
+      ],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ARS" },
+      "author": { "@type": "Person", "name": "EzequielPA4", "url": "https://github.com/EzequielPA4" },
+      "sameAs": ["https://github.com/EzequielPA4/zonda-widget-android"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿ZONDA widget es gratis?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. Es gratis, sin publicidad, sin compras dentro de la app y sin cuentas. Es software libre bajo la licencia GPLv3." } },
+        { "@type": "Question", "name": "¿Es seguro instalar un APK que no viene de Google Play?",
+          "acceptedAnswer": { "@type": "Answer", "text": "El código está publicado en GitHub para que cualquiera lo revise, y el APK está firmado. Solo pide internet y, si vos lo elegís, la ubicación aproximada. Descargalo únicamente desde este sitio o desde el repositorio oficial." } },
+        { "@type": "Question", "name": "¿En qué celulares funciona?",
+          "acceptedAnswer": { "@type": "Answer", "text": "En cualquier Android 12 o más nuevo. Se probó en un Motorola Edge 60 con Android 17." } },
+        { "@type": "Question", "name": "¿Gasta mucha batería?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. El reloj lo avanza el propio Android y el clima se actualiza una vez por hora con el sistema de tareas de Android, sin servicios abiertos y sin GPS encendido." } },
+        { "@type": "Question", "name": "¿Funciona sin internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. Guarda el pronóstico por hora de los próximos tres días y lo sigue mostrando, avisando que es un pronóstico." } },
+        { "@type": "Question", "name": "¿Necesita mi ubicación?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. De fábrica usa una ciudad fija que buscás por nombre, sin pedir ningún permiso. La ubicación aproximada es opcional." } },
+        { "@type": "Question", "name": "¿De dónde salen los datos del clima?",
+          "acceptedAnswer": { "@type": "Answer", "text": "De Open-Meteo. Si no responde, la app pasa sola a MET Norway, el instituto meteorológico de Noruega, y después vuelve." } },
+        { "@type": "Question", "name": "¿Hay versión para iPhone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. ZONDA widget es solo para Android." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --noche:#141a38;--azul:#1c2550;--lila:#3b3a72;--ciruela:#7a4a78;--naranja:#f28a3c;--sol:#ffcf66;
+  --texto:#f4f1fa;--suave:#c9c4dc;--vidrio:rgba(255,255,255,.07);--borde:rgba(255,255,255,.14);
+  --fuente:"Segoe UI Variable Display","Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--fuente);color:var(--texto);background:var(--noche);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--sol)}
+.envoltura{max-width:1120px;margin:0 auto;padding:0 22px}
+.salto{position:absolute;left:-999px}.salto:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:9}
+
+/* Encabezado */
+header.barra{position:sticky;top:0;z-index:5;background:rgba(20,26,56,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--borde)}
+.barra .envoltura{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{display:flex;align-items:center;gap:10px;color:var(--texto);text-decoration:none;font-weight:800;letter-spacing:.5px;font-size:20px}
+.marca small{font-weight:500;opacity:.75;font-size:15px;letter-spacing:0}
+nav.menu{display:flex;gap:22px;align-items:center}
+nav.menu a{color:var(--suave);text-decoration:none;font-size:15px}
+nav.menu a:hover{color:var(--texto)}
+.boton{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffb05c,var(--naranja));color:#2a1405;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 26px;font-size:18px;box-shadow:0 10px 30px rgba(242,138,60,.35);transition:transform .15s,box-shadow .15s}
+.boton:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(242,138,60,.45)}
+.boton.chico{padding:8px 16px;font-size:15px;box-shadow:none}
+.boton svg{width:22px;height:22px}
+.secundario{color:var(--texto);text-decoration:none;border:1px solid var(--borde);border-radius:999px;padding:13px 22px;font-size:17px;display:inline-flex;align-items:center;gap:8px}
+.secundario:hover{background:var(--vidrio)}
+@media (max-width:760px){nav.menu a:not(.boton){display:none}}
+
+/* Portada */
+.portada{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--azul) 0%,var(--lila) 42%,var(--ciruela) 72%,#c86f4c 100%)}
+.portada::before,.portada::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+.portada::before{width:520px;height:520px;left:-160px;top:-160px;background:#5b6cff}
+.portada::after{width:560px;height:560px;right:-200px;bottom:-240px;background:#ff9a4d}
+.portada .envoltura{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:80px}
+.etiqueta{display:inline-block;font-size:14px;letter-spacing:.4px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--borde)}
+h1{font-size:clamp(38px,5.6vw,62px);line-height:1.05;margin:18px 0 18px;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--sol),var(--naranja));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bajada{font-size:20px;color:#e6e1f3;max-width:34ch;margin:0 0 30px}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.nota{font-size:14px;color:var(--suave);margin-top:14px}
+.telefono{justify-self:center;width:min(100%,420px);aspect-ratio:9/16;border-radius:44px;padding:12px;background:#0c0f1f;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.08)}
+.pantalla{width:100%;height:100%;border-radius:34px;overflow:hidden;background:url(img/fondo.jpg) center/cover;padding:12% 3% 0}
+@media (max-width:860px){.portada .envoltura{grid-template-columns:1fr;padding-top:40px;text-align:left}.telefono{width:min(88%,360px)}}
+
+/* Secciones */
+section{padding:84px 0}
+section.alterna{background:linear-gradient(180deg,#171e40,#141a38)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
+.intro{font-size:19px;color:var(--suave);max-width:60ch;margin:0 0 40px}
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.tarjeta{background:var(--vidrio);border:1px solid var(--borde);border-radius:22px;padding:24px}
+.tarjeta h3{margin:12px 0 6px;font-size:20px}
+.tarjeta p{margin:0;color:var(--suave)}
+.icono{font-size:30px;line-height:1}
+
+.temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.tema{margin:0;border-radius:26px;overflow:hidden;background:url(img/fondo.jpg) center/cover;padding:14px 8px 10px;border:1px solid var(--borde)}
+.tema figcaption{text-align:center;font-weight:600;margin-top:2px}
+.tema figcaption span{display:block;font-weight:400;font-size:14px;color:#e8e2d8}
+
+.tamanos{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.vitrina{border-radius:30px;overflow:hidden;background:url(img/fondo.jpg) center/cover;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.lista{list-style:none;padding:0;margin:0}
+.lista li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--borde);color:#e6e1f3}
+.lista li::before{content:"✓";position:absolute;left:4px;color:var(--sol);font-weight:700}
+@media (max-width:860px){.tamanos{grid-template-columns:1fr}}
+
+.capturas{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.capturas figure{margin:0;flex:0 0 min(70%,260px);scroll-snap-align:start}
+.capturas img{border-radius:24px;border:1px solid var(--borde);width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top}
+.capturas figcaption{font-size:15px;color:var(--suave);margin-top:10px}
+
+.privacidad{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
+.sello{text-align:center;padding:26px 16px;border-radius:22px;background:var(--vidrio);border:1px solid var(--borde)}
+.sello b{display:block;font-size:22px;margin-top:8px}
+.sello span{color:var(--suave);font-size:15px}
+
+ol.pasos{counter-reset:paso;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.pasos li{counter-increment:paso;position:relative;padding:20px 22px 20px 78px;border-radius:20px;background:var(--vidrio);border:1px solid var(--borde)}
+ol.pasos li::before{content:counter(paso);position:absolute;left:22px;top:18px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#2a1405;background:linear-gradient(135deg,var(--sol),var(--naranja))}
+ol.pasos b{display:block;font-size:18px}
+ol.pasos span{color:var(--suave)}
+
+details{border-bottom:1px solid var(--borde);padding:6px 0}
+summary{cursor:pointer;font-size:19px;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--sol);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--suave);max-width:70ch}
+
+.cierre{text-align:center;background:linear-gradient(160deg,var(--lila),var(--ciruela) 60%,#c86f4c)}
+.cierre .acciones{justify-content:center}
+footer{padding:40px 0 60px;color:var(--suave);font-size:15px}
+footer .envoltura{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+footer a{color:var(--texto)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boton{transition:none}}
+</style>
+</head>
+
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="./" aria-label="ZONDA widget, inicio">
+      <img src="favicon.svg" width="34" height="34" alt="">ZONDA <small>widget</small>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#temas">Temas</a>
+      <a href="#instalar">Cómo instalar</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="boton chico" href="https://github.com/EzequielPA4/zonda-widget-android/raw/main/descargas/zonda-widget.apk">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="portada" style="padding:0">
+    <div class="envoltura">
+      <div>
+        <span class="etiqueta">Gratis · Sin publicidad · Hecho en Córdoba</span>
+        <h1>El clima y la hora, <em>de un vistazo</em> en tu Android</h1>
+        <p class="bajada">Un widget para la pantalla de inicio con temperatura, pronóstico, sol y luna en un solo bloque. Elegís el tema, el tamaño y la ciudad.</p>
+        <div class="acciones">
+          <a class="boton" href="https://github.com/EzequielPA4/zonda-widget-android/raw/main/descargas/zonda-widget.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            Descargar gratis
+          </a>
+          <a class="secundario" href="#instalar">Cómo instalarlo</a>
+        </div>
+        <p class="nota">Versión 1.0.0 · 3,7 MB · Android 12 o más nuevo</p>
+      </div>
+      <div class="telefono" role="img" aria-label="Pantalla de inicio de un celular con el widget ZONDA">
+        <div class="pantalla"><img src="img/widget-grande.png" width="640" height="697" alt="Widget ZONDA con la hora, el clima de Córdoba, ocho datos del tiempo, el arco del sol y la fase de la luna" fetchpriority="high"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funciones">
+    <div class="envoltura">
+      <h2>Todo lo que mirás del cielo, en un solo widget</h2>
+      <p class="intro">Sin abrir ninguna app: lo ves cada vez que desbloqueás el celular.</p>
+      <div class="grilla">
+        <article class="tarjeta"><div class="icono" aria-hidden="true">🕒</div><h3>Hora y fecha</h3><p>La hora grande avanza sola, con el formato de 12 o 24 horas de tu teléfono.</p></article>
+        <article class="tarjeta"><div class="icono" aria-hidden="true">🌤️</div><h3>Clima actual</h3><p>Temperatura, estado del cielo, máxima y mínima del día y el nombre de tu ciudad.</p></article>
+        <article class="tarjeta"><div class="icono" aria-hidden="true">📊</div><h3>Ocho datos del tiempo</h3><p>Viento con dirección, humedad, sensación térmica, visibilidad, índice UV, presión, punto de rocío y probabilidad de lluvia.</p></article>
+        <article class="tarjeta"><div class="icono" aria-hidden="true">☀️</div><h3>Salida y puesta del sol</h3><p>Un arco muestra dónde está el sol ahora, con el amanecer, el anochecer y la duración del día.</p></article>
+        <article class="tarjeta"><div class="icono" aria-hidden="true">🌙</div><h3>Fase de la luna</h3><p>Dibujada según tu hemisferio, con el porcentaje iluminado, la próxima luna llena y su salida y puesta.</p></article>
+        <article class="tarjeta"><div class="icono" aria-hidden="true">📶</div><h3>Siempre con datos</h3><p>Sin internet sigue mostrando el pronóstico guardado de los próximos tres días.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="temas" class="alterna">
+    <div class="envoltura">
+      <h2>Seis temas para tu fondo de pantalla</h2>
+      <p class="intro">Al colocar el widget elegís el tema viendo cómo queda sobre tu propio fondo. Además podés ajustar la opacidad y el color del texto.</p>
+      <div class="temas">
+        <figure class="tema"><img loading="lazy" src="img/tema-smoked_glass.png" width="570" height="378" alt="Widget con el tema vidrio ahumado"><figcaption>Vidrio ahumado<span>El clásico, cálido y legible</span></figcaption></figure>
+        <figure class="tema"><img loading="lazy" src="img/tema-transparent.png" width="570" height="378" alt="Widget con el tema transparente"><figcaption>Transparente<span>Se ve tu fondo real; el texto se adapta solo</span></figcaption></figure>
+        <figure class="tema"><img loading="lazy" src="img/tema-adaptive.png" width="570" height="378" alt="Widget con el tema adaptable al fondo"><figcaption>Adaptable al fondo<span>Toma los colores de tu fondo de pantalla</span></figcaption></figure>
+        <figure class="tema"><img loading="lazy" src="img/tema-bordo.png" width="570" height="378" alt="Widget con el tema bordó"><figcaption>Bordó<span>Degradé de bordó a azul noche</span></figcaption></figure>
+        <figure class="tema"><img loading="lazy" src="img/tema-oled.png" width="570" height="378" alt="Widget con el tema oscuro puro"><figcaption>Oscuro puro<span>Negro total, ideal para pantallas OLED</span></figcaption></figure>
+        <figure class="tema"><img loading="lazy" src="img/tema-light.png" width="570" height="378" alt="Widget con el tema claro"><figcaption>Claro<span>Para fondos luminosos</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="tamanos">
+    <div class="envoltura tamanos">
+      <div>
+        <h2>Del tamaño que quieras</h2>
+        <p class="intro">Chico, ancho, alto o grande. Cada tamaño prioriza lo importante, sin textos cortados ni encimados, también con letra grande.</p>
+        <ul class="lista">
+          <li>Tocás la hora y se abren las alarmas</li>
+          <li>Tocás la fecha y se abre el calendario</li>
+          <li>Tocás la ruedita y se actualiza al instante</li>
+          <li>°C o °F, viento en km/h, m/s, mph o nudos</li>
+          <li>Podés tener varios widgets, cada uno con su tema y su ciudad</li>
+        </ul>
+      </div>
+      <div class="vitrina">
+        <img loading="lazy" src="img/widget-alto.png" width="300" height="640" alt="Widget en tamaño alto">
+        <img loading="lazy" src="img/widget-chico.png" width="300" height="390" alt="Widget en tamaño chico">
+      </div>
+    </div>
+  </section>
+
+  <section id="capturas" class="alterna">
+    <div class="envoltura">
+      <h2>Así se ve en el celular</h2>
+      <p class="intro">Capturas reales de un Motorola Edge 60.</p>
+      <div class="capturas">
+        <figure><img loading="lazy" src="img/captura-inicio.jpg" width="540" height="784" alt="Pantalla de inicio con el widget ZONDA"><figcaption>En la pantalla de inicio</figcaption></figure>
+        <figure><img loading="lazy" src="img/captura-temas.jpg" width="540" height="1112" alt="Configuración del widget con vista previa de los temas"><figcaption>Elegís el tema con vista previa</figcaption></figure>
+        <figure><img loading="lazy" src="img/captura-busqueda.jpg" width="540" height="1112" alt="Búsqueda de localidad escribiendo Mendoza"><figcaption>Buscás tu ciudad, sin dar tu ubicación</figcaption></figure>
+        <figure><img loading="lazy" src="img/captura-app.jpg" width="540" height="1112" alt="Pantalla principal de la app con el clima actual"><figcaption>La app, con el clima y tus widgets</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacidad">
+    <div class="envoltura">
+      <h2>Tu celular, tus datos</h2>
+      <p class="intro">ZONDA no tiene publicidad ni cuentas, y no sabe quién sos. Para pedir el clima solo envía las coordenadas de la ciudad, redondeadas a un kilómetro.</p>
+      <div class="privacidad">
+        <div class="sello"><div class="icono" aria-hidden="true">🚫</div><b>Sin publicidad</b><span>Ni banners ni compras</span></div>
+        <div class="sello"><div class="icono" aria-hidden="true">👤</div><b>Sin cuentas</b><span>No te registrás en nada</span></div>
+        <div class="sello"><div class="icono" aria-hidden="true">🔒</div><b>Sin rastreo</b><span>Ninguna analítica</span></div>
+        <div class="sello"><div class="icono" aria-hidden="true">📍</div><b>Ubicación opcional</b><span>De fábrica, ciudad fija</span></div>
+      </div>
+      <p class="nota" style="margin-top:22px">Más detalles en la <a href="https://github.com/EzequielPA4/zonda-widget-android/blob/main/PRIVACIDAD.md">política de privacidad</a>.</p>
+    </div>
+  </section>
+
+  <section id="instalar" class="alterna">
+    <div class="envoltura">
+      <h2>Cómo instalarlo</h2>
+      <p class="intro">Se instala desde un archivo APK, sin pasar por la tienda. Son cuatro pasos y lleva un minuto.</p>
+      <ol class="pasos">
+        <li><b>Descargá el APK desde el celular</b><span>Tocá <a href="https://github.com/EzequielPA4/zonda-widget-android/raw/main/descargas/zonda-widget.apk">Descargar gratis</a> y esperá que termine.</span></li>
+        <li><b>Abrí el archivo</b><span>Android te va a pedir permiso para instalar apps desde el navegador: activalo solo para ese caso. Puede aparecer un aviso de Google Play Protect porque la app no viene de la tienda.</span></li>
+        <li><b>Agregá el widget</b><span>Mantené apretado un lugar vacío de la pantalla de inicio, tocá <i>Widgets</i> y buscá <i>ZONDA widget</i>.</span></li>
+        <li><b>Elegí el tema y tu ciudad</b><span>Mirá la vista previa, elegí cómo querés que se vea y tocá <i>Listo</i>.</span></li>
+      </ol>
+      <p class="nota" style="margin-top:20px">Para actualizar, descargá la versión nueva e instalala encima: se mantiene tu configuración.</p>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="envoltura">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿Es gratis?</summary><p>Sí. Es gratis, sin publicidad, sin compras dentro de la app y sin cuentas. Es software libre bajo la licencia GPLv3.</p></details>
+      <details><summary>¿Es seguro instalar un APK que no viene de Google Play?</summary><p>El código está publicado en GitHub para que cualquiera lo revise, y el APK está firmado. Solo pide internet y, si vos lo elegís, la ubicación aproximada. Descargalo únicamente desde este sitio o desde el repositorio oficial.</p></details>
+      <details><summary>¿En qué celulares funciona?</summary><p>En cualquier Android 12 o más nuevo. Se probó en un Motorola Edge 60 con Android 17.</p></details>
+      <details><summary>¿Gasta mucha batería?</summary><p>No. El reloj lo avanza el propio Android y el clima se actualiza una vez por hora con el sistema de tareas de Android, sin servicios abiertos y sin GPS encendido. Si tu celular limita la app, la pantalla <i>Batería y actualizaciones</i> te explica cómo permitirle funcionar.</p></details>
+      <details><summary>¿Funciona sin internet?</summary><p>Sí. Guarda el pronóstico por hora de los próximos tres días y lo sigue mostrando, avisando que es un pronóstico.</p></details>
+      <details><summary>¿Necesita mi ubicación?</summary><p>No. De fábrica usa una ciudad fija que buscás por nombre entre más de 47.000 localidades, sin pedir ningún permiso. La ubicación aproximada es opcional.</p></details>
+      <details><summary>¿De dónde salen los datos del clima?</summary><p>De <a href="https://open-meteo.com">Open-Meteo</a>. Si no responde, la app pasa sola a <a href="https://api.met.no">MET Norway</a>, el instituto meteorológico de Noruega, y después vuelve.</p></details>
+      <details><summary>¿Hay versión para iPhone?</summary><p>No. ZONDA widget es solo para Android.</p></details>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="envoltura">
+      <h2>Poné el cielo en tu pantalla</h2>
+      <p class="intro" style="margin-left:auto;margin-right:auto">Gratis, liviano y sin publicidad.</p>
+      <div class="acciones">
+        <a class="boton" href="https://github.com/EzequielPA4/zonda-widget-android/raw/main/descargas/zonda-widget.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          Descargar gratis
+        </a>
+        <a class="secundario" href="https://github.com/EzequielPA4/zonda-widget-android">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          Ver el código en GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="envoltura">
+    <div>
+      <b style="color:var(--texto)">ZONDA widget</b> · Software libre bajo <a href="https://github.com/EzequielPA4/zonda-widget-android/blob/main/LICENSE">GPLv3</a><br>
+      Hecho en Córdoba, Argentina.
+    </div>
+    <div>
+      Datos del clima: <a href="https://open-meteo.com">Open-Meteo</a> y <a href="https://api.met.no">MET Norway</a> (CC BY 4.0)<br>
+      Localidades: <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0)
+    </div>
+    <div>
+      <a href="https://github.com/EzequielPA4/zonda-widget-android">Código fuente</a> ·
+      <a href="https://github.com/EzequielPA4/zonda-widget-android/blob/main/PRIVACIDAD.md">Privacidad</a> ·
+      <a href="https://github.com/EzequielPA4/zonda-widget-android/issues">Contacto</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ezequielpa4.github.io/zonda-widget-android/sitemap.xml
