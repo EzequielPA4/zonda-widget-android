@@ -123,7 +123,8 @@ private fun Home(go: (Screen) -> Unit) {
         DeviceLocation.updateWidgets(context)
         reload(Trigger.APP_OPEN)
     }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { round++ }
+    // Al volver a la app (por ejemplo, después de tocar la ruedita del widget) se releen los datos guardados.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { scope.launch { reload(null) } }
 
     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.displaySmall)
     Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.titleMedium)

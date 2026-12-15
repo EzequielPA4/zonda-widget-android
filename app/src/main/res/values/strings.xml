@@ -89,7 +89,11 @@
     <string name="diag_calls">Consultas de hoy</string>
     <string name="diag_calls_value">%1$d de %2$d (tope alcanzado %3$d veces)</string>
     <string name="diag_permissions">Permisos</string>
-    <string name="diag_permissions_value">Internet: sí · Ubicación: no se usa todavía</string>
+    <string name="diag_permissions_value">Internet: sí · Ubicación: %1$s</string>
+    <string name="diag_loc_unused">ningún widget la usa</string>
+    <string name="diag_loc_ok">aproximada, permitida</string>
+    <string name="diag_loc_denied">un widget la pide pero no hay permiso (usa el último lugar guardado)</string>
+    <string name="diag_loc_off">permitida, pero la ubicación del teléfono está apagada (usa el último lugar guardado)</string>
     <string name="diag_battery">Batería</string>
     <string name="diag_battery_restricted">El sistema está restringiendo la app en segundo plano.</string>
     <string name="diag_battery_ok">Sin restricciones (grupo %1$s)</string>

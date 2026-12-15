@@ -11,6 +11,8 @@ import io.github.ezequielpa4.zonda.R
 import io.github.ezequielpa4.zonda.data.Source
 import io.github.ezequielpa4.zonda.data.UpdateStatus
 import io.github.ezequielpa4.zonda.data.WeatherCenter
+import io.github.ezequielpa4.zonda.data.WidgetSettings
+import io.github.ezequielpa4.zonda.location.DeviceLocation
 import io.github.ezequielpa4.zonda.data.source.FetchError
 import io.github.ezequielpa4.zonda.work.Scheduler
 import kotlinx.coroutines.Dispatchers
@@ -44,6 +46,20 @@ object Diagnostics {
         null -> context.getString(R.string.diag_none)
     }
 
+    /** Si algún widget usa "mi ubicación" y si hay permiso; nunca las coordenadas. */
+    private fun location(context: Context): String {
+        val settings = WidgetSettings(context)
+        val wanted = WeatherCenter.widgetIds(context).any { settings.get(it).useLocation }
+        return context.getString(
+            when {
+                !wanted -> R.string.diag_loc_unused
+                !DeviceLocation.granted(context) -> R.string.diag_loc_denied
+                !DeviceLocation.enabled(context) -> R.string.diag_loc_off
+                else -> R.string.diag_loc_ok
+            }
+        )
+    }
+
     suspend fun collect(context: Context): DiagReport = withContext(Dispatchers.IO) {
         val st: UpdateStatus = WeatherCenter.store(context).loadStatus()
         val fmt = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
@@ -62,7 +78,7 @@ object Diagnostics {
             context.getString(R.string.diag_next) to (next?.takeIf { it < Long.MAX_VALUE }?.let(::time) ?: context.getString(R.string.diag_unknown)),
             context.getString(R.string.diag_runs) to context.getString(R.string.diag_runs_value, st.runsOk, st.runsTotal, st.runsBackground),
             context.getString(R.string.diag_calls) to context.getString(R.string.diag_calls_value, st.callsToday, io.github.ezequielpa4.zonda.data.WeatherConfig.DAILY_CALL_CAP, st.capHits),
-            context.getString(R.string.diag_permissions) to context.getString(R.string.diag_permissions_value),
+            context.getString(R.string.diag_permissions) to context.getString(R.string.diag_permissions_value, location(context)),
             context.getString(R.string.diag_battery) to battery(context),
             context.getString(R.string.diag_data_saver) to dataSaver(context),
             "Versión" to "${BuildConfig.VERSION_NAME} · Android ${android.os.Build.VERSION.RELEASE}",
