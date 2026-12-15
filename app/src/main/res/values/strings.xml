@@ -154,4 +154,5 @@
     <string name="hour_auto">Como el teléfono</string>
     <string name="hour_24">24 horas</string>
     <string name="hour_12">12 horas</string>
+    <string name="widget_refreshing">Actualizando</string>
 </resources>

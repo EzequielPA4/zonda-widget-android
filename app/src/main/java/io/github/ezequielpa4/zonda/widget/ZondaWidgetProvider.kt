@@ -44,7 +44,11 @@ class ZondaWidgetProvider : AppWidgetProvider() {
      * Con la app cerrada, Android solo le da red a una tarea programada así; desde el toque mismo no hay red.
      */
     private fun refreshNow(context: Context) {
+        // Se ve al instante que se tocó: la ruedita pasa a girar.
+        Refreshing.start(context)
+        updateAll(context)
         Scheduler.runNow(context, Trigger.MANUAL_REFRESH)
+        Scheduler.redrawLater(context, Refreshing.MAX_MS)
     }
 
     companion object {

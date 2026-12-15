@@ -17,7 +17,11 @@ const date = (size, o = {}) => text('date', 'W', size, { text: 'Mar 15 dic', ...
 const img = (id, w, h, o = {}) => el('ImageView', { id: `@+id/${id}`, style: '@style/W.Icon', layout_width: w, layout_height: h, ...o });
 const icon = s => img('icon', s, s, { src: '@drawable/preview_sky', contentDescription: '@string/cond_clear' });
 const temp = (size, o = {}) => text('temp', 'W.Temp', size, { text: '27°C', ...o });
-const refresh = (s = '32dp') => img('refresh', s, s, { src: '@drawable/ic_refresh', padding: '6dp', contentDescription: '@string/widget_refresh' });
+// La ruedita y, encima, una rueda que gira mientras se actualiza (oculta de entrada).
+const refresh = (s = '32dp') => el('FrameLayout', { layout_width: s, layout_height: s }, [
+  img('refresh', 'match_parent', 'match_parent', { src: '@drawable/ic_refresh', padding: '6dp', contentDescription: '@string/widget_refresh' }),
+  el('ProgressBar', { id: '@+id/refreshing', layout_width: 'match_parent', layout_height: 'match_parent', padding: '5dp', indeterminate: 'true', visibility: 'gone', contentDescription: '@string/widget_refreshing' }),
+]);
 const fact = (n, o = {}, label = '12sp', value = '14sp') => col({ layout_width: '0dp', layout_weight: o.weight || '1', ...(o.extra || {}) },
   text(`f${n}_label`, 'W.Label', label, { text: SAMPLE[n - 1][0] }), text(`f${n}_value`, 'W.Value', value, { text: SAMPLE[n - 1][1] }));
 const SAMPLE = [['Viento NE', '7 km/h ↙'], ['Humedad', '50 %'], ['Sensación', '30°'], ['Visibilidad', '+10 km'], ['Índice UV', '7 · Alto'], ['Presión', '1014 hPa'], ['Rocío', '15°'], ['Lluvia hoy', '6 %']];

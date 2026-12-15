@@ -57,4 +57,12 @@ object Scheduler {
             .build()
         WorkManager.getInstance(context).enqueueUniqueWork(NOW, if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP, req)
     }
+
+    /** Un redibujo sin red, por si la actualización quedó esperando internet. */
+    fun redrawLater(context: Context, delayMs: Long) {
+        val req = OneTimeWorkRequestBuilder<RedrawWorker>()
+            .setInitialDelay(delayMs, java.util.concurrent.TimeUnit.MILLISECONDS)
+            .build()
+        WorkManager.getInstance(context).enqueueUniqueWork("redraw", ExistingWorkPolicy.REPLACE, req)
+    }
 }

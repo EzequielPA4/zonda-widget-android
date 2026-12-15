@@ -33,14 +33,26 @@
     android:text="Martes 15 de diciembre"
     android:layout_width="0dp"
     android:layout_weight="1" />
+<FrameLayout
+    android:layout_width="32dp"
+    android:layout_height="32dp">
 <ImageView
     android:id="@+id/refresh"
     style="@style/WD.Icon"
-    android:layout_width="32dp"
-    android:layout_height="32dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:src="@drawable/ic_refresh"
     android:padding="6dp"
     android:contentDescription="@string/widget_refresh" />
+<ProgressBar
+    android:id="@+id/refreshing"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="5dp"
+    android:indeterminate="true"
+    android:visibility="gone"
+    android:contentDescription="@string/widget_refreshing" />
+</FrameLayout>
 </LinearLayout>
 <LinearLayout
     android:orientation="horizontal"

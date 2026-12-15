@@ -123,6 +123,11 @@ object WidgetRenderer {
             clicks.of(cfg.tapDate)?.let { v.setOnClickPendingIntent(if (R.id.date_long in has) R.id.date_long else R.id.date, it) }
             clicks.of(cfg.tapWeather)?.let { p -> listOf(R.id.icon, R.id.temp, R.id.state, R.id.place_line).filter { it in has }.forEach { v.setOnClickPendingIntent(it, p) } }
             v.setOnClickPendingIntent(R.id.refresh, clicks.refresh)
+            // Recién tocada la ruedita: gira hasta que llega el dato (o hasta que pasa el tiempo máximo).
+            // Siempre se fijan las dos: el lanzador reaplica sobre las vistas que ya tiene.
+            val spinning = Refreshing.active(context)
+            v.setViewVisibility(R.id.refresh, if (spinning) android.view.View.INVISIBLE else android.view.View.VISIBLE)
+            v.setViewVisibility(R.id.refreshing, if (spinning) android.view.View.VISIBLE else android.view.View.GONE)
         }
         return v
     }
@@ -139,6 +144,7 @@ object WidgetRenderer {
         panes.forEach { v.setInt(it, "setBackgroundResource", theme.pane) }
         if (spec.layout == R.layout.widget_tall) v.setInt(R.id.divider, "setBackgroundColor", theme.rim)
         v.setInt(R.id.refresh, "setColorFilter", theme.ink)
+        v.setColorStateList(R.id.refreshing, "setIndeterminateTintList", android.content.res.ColorStateList.valueOf(theme.ink))
         val ids = WidgetIds.BY_LAYOUT.getValue(spec.name)
         if (theme.inkRes != 0) {
             ids.ink.forEach { v.setColorStateList(it, "setTextColor", theme.inkRes) }

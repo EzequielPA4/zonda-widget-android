@@ -66,6 +66,7 @@ object WeatherCenter {
             repository(ctx).refresh(places, trigger)
         }
         store(ctx).keepOnly(places.map { it.key }.toSet())
+        io.github.ezequielpa4.zonda.widget.Refreshing.stop(ctx)
         ZondaWidgetProvider.updateAll(ctx)
         out
     }
