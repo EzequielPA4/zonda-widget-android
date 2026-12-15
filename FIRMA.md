@@ -22,15 +22,13 @@ Te va a pedir una contraseña (elegí una larga, por ejemplo cuatro o cinco pala
 
 ## 3. Compilar la versión firmada en la PC
 
+Desde la carpeta del proyecto:
+
 ```powershell
-$env:ZONDA_KEYSTORE = "$env:USERPROFILE\zonda-firma.jks"
-$env:ZONDA_KEY_ALIAS = "zonda"
-$env:ZONDA_KEYSTORE_PASSWORD = Read-Host "Contraseña" -AsSecureString | ConvertFrom-SecureString -AsPlainText
-$env:ZONDA_KEY_PASSWORD = $env:ZONDA_KEYSTORE_PASSWORD
-.\gradlew.bat assembleRelease
+powershell -ExecutionPolicy Bypass -File herramientas\firmar.ps1
 ```
 
-(En PowerShell 5.1, que no tiene `-AsPlainText`, escribí la contraseña directamente en las dos variables y cerrá la ventana al terminar.) El APK queda en `app/build/outputs/apk/release/`.
+Pide la contraseña sin mostrarla, compila y deja el APK firmado en `descargas\zonda-widget.apk`. La contraseña no se guarda en ningún lado.
 
 ## 4. Cargarla en GitHub (para que la integración continua firme)
 
