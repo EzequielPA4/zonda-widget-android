@@ -13,7 +13,7 @@ Libre, gratis y sin publicidad.
 
 <a href="https://github.com/EzequielPA4/zonda-widget-android/raw/main/descargas/zonda-widget.apk"><img src="https://img.shields.io/badge/Descargar%20APK-1.0.0-F28A3C?style=for-the-badge&logo=android&logoColor=white" height="56" alt="Descargar APK"></a>
 
-<sub>Android 12 o más nuevo · 4 MB · sin cuentas ni permisos obligatorios</sub>
+<sub>Android 12 o más nuevo · 3,7 MB · sin cuentas ni permisos obligatorios</sub>
 
 <br><br>
 
