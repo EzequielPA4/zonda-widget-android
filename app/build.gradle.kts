@@ -44,6 +44,14 @@ android {
         debug {
             applicationIdSuffix = ".debug"
         }
+        // APK chico para instalar a mano sin cable: optimizado como la versión final,
+        // pero firmado con la clave de depuración y con el mismo id que debug, así se actualiza encima.
+        create("prueba") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".debug"
+            matchingFallbacks += "release"
+        }
     }
 
     compileOptions {
