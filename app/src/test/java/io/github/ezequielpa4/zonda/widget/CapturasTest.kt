@@ -46,6 +46,14 @@ class CapturasTest {
     /** Letra grande del sistema (130 %): nada debe quedar cortado ni encimado. */
     @Test fun captureWithLargeFont() { org.robolectric.RuntimeEnvironment.setFontScale(1.3f); capture("vidrio-letra130", 1.3f) }
 
+    /** Para la página del proyecto y la tienda: cada tema sin fondo, para montarlo sobre otras imágenes. */
+    @Test fun captureForStore() {
+        for (t in io.github.ezequielpa4.zonda.data.ThemeId.entries) {
+            io.github.ezequielpa4.zonda.data.WidgetSettings(ctx).set(0, io.github.ezequielpa4.zonda.data.WidgetConfig(theme = t))
+            capture("tienda-" + t.name.lowercase(), 1f, listOf("nada"), if (t == io.github.ezequielpa4.zonda.data.ThemeId.SMOKED_GLASS) null else setOf("ancho", "grande"))
+        }
+    }
+
     /** Los seis temas, con texto automático, en tres tamaños y sobre los tres fondos. */
     @Test fun captureThemes() {
         for (t in io.github.ezequielpa4.zonda.data.ThemeId.entries) {
@@ -97,6 +105,7 @@ class CapturasTest {
     private fun paintBackground(c: Canvas, w: Int, h: Int, kind: String) {
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
         when (kind) {
+            "nada" -> Unit
             "claro" -> { p.shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(), Color.rgb(244, 241, 234), Color.rgb(205, 214, 226), Shader.TileMode.CLAMP); c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), p) }
             "oscuro" -> { p.shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(), Color.rgb(18, 20, 26), Color.rgb(40, 34, 48), Shader.TileMode.CLAMP); c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), p) }
             else -> {
