@@ -14,10 +14,10 @@ android {
         applicationId = "io.github.ezequielpa4.zonda"
         minSdk = 31
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.5.2"
+        versionCode = 5
+        versionName = "1.0.0"
         // MET Norway exige un User-Agent que identifique la app y un contacto.
-        buildConfigField("String", "MET_USER_AGENT", "\"ZONDA/0.5.2 github.com/EzequielPA4/zonda-widget-android\"")
+        buildConfigField("String", "MET_USER_AGENT", "\"ZONDA/1.0.0 github.com/EzequielPA4/zonda-widget-android\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
