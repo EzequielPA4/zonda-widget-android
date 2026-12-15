@@ -30,10 +30,12 @@ class FallbackTest {
     private var metCalls = 0
     private val store = MemoryStore()
 
-    private fun repo(metInBackground: Boolean = false) = WeatherRepository(
+    private var day = 20261215
+    private fun repo(metInBackground: Boolean = false, cap: Int = 72) = WeatherRepository(
         primary = OpenMeteoSource { _, _ -> omCalls++; om() },
         backup = MetNorwaySource({ _, _ -> metCalls++; met() }, "ZONDA/test", { "America/Argentina/Cordoba" }),
         store = store, clock = { now }, retryDelayMs = 1_000, timeoutMs = 25_000, metInBackground = metInBackground,
+        dailyCap = cap, dayOf = { day },
     )
 
     private val down: suspend () -> HttpResponse = { throw FetchException(FetchError.NO_CONNECTION) }
@@ -124,5 +126,29 @@ class FallbackTest {
         val f = Forecast(place, Source.OPEN_METEO, now, "UTC",
             HourPoint(now, 20.0, Condition.CLEAR), listOf(HourPoint(now, 20.0, Condition.CLEAR)), emptyList())
         assertEquals(Source.OPEN_METEO, WeatherRepository.savedForHour(f, now + 30 * 60_000L).source)
+    }
+
+    @Test fun dailyCapStopsCallingAndShowsSavedData() = runTest {
+        val r = repo(cap = 3)
+        r.refresh(listOf(place), Trigger.MANUAL_REFRESH)          // 1 consulta
+        om = down; met = down
+        r.refresh(listOf(place), Trigger.MANUAL_REFRESH)          // llega al tope en el reintento
+        assertEquals(3, store.status.callsToday)
+        val before = omCalls + metCalls
+        val out = r.refresh(listOf(place), Trigger.MANUAL_REFRESH)
+        assertEquals(before, omCalls + metCalls)                  // no sale a internet
+        assertTrue(out.shown.isNotEmpty())                        // muestra lo guardado
+        assertNull(out.error)
+        assertEquals(1, store.status.capHits)
+    }
+
+    @Test fun dailyCapResetsNextDay() = runTest {
+        store.status = UpdateStatus(callsDay = 20261215, callsToday = 72)
+        repo().refresh(listOf(place), Trigger.BACKGROUND)
+        assertEquals(0, omCalls)
+        day = 20261216
+        repo().refresh(listOf(place), Trigger.BACKGROUND)
+        assertEquals(1, omCalls)
+        assertEquals(1, store.status.callsToday)
     }
 }

@@ -61,6 +61,7 @@ object Diagnostics {
             context.getString(R.string.diag_source) to sourceText(context, st.currentSource),
             context.getString(R.string.diag_next) to (next?.takeIf { it < Long.MAX_VALUE }?.let(::time) ?: context.getString(R.string.diag_unknown)),
             context.getString(R.string.diag_runs) to context.getString(R.string.diag_runs_value, st.runsOk, st.runsTotal, st.runsBackground),
+            context.getString(R.string.diag_calls) to context.getString(R.string.diag_calls_value, st.callsToday, io.github.ezequielpa4.zonda.data.WeatherConfig.DAILY_CALL_CAP, st.capHits),
             context.getString(R.string.diag_permissions) to context.getString(R.string.diag_permissions_value),
             context.getString(R.string.diag_battery) to battery(context),
             "Versión" to "${BuildConfig.VERSION_NAME} · Android ${android.os.Build.VERSION.RELEASE}",

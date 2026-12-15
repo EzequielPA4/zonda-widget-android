@@ -51,7 +51,7 @@ object WeatherCenter {
         val now = System.currentTimeMillis()
         val status = store(ctx).loadStatus()
         val manualTooSoon = trigger == Trigger.MANUAL_REFRESH &&
-            status.lastManualNetworkAt?.let { now - it < WeatherConfig.MANUAL_MIN_GAP_MS } == true
+            status.lastSuccessAt?.let { now - it < WeatherConfig.MANUAL_MIN_AGE_MS } == true
         // Al abrir la app no se vuelve a consultar si el dato tiene menos de 15 minutos.
         val openFresh = trigger == Trigger.APP_OPEN &&
             status.lastSuccessAt?.let { now - it < 15 * 60_000L } == true

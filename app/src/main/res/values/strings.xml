@@ -56,6 +56,8 @@
     <string name="diag_next">Próxima actualización estimada</string>
     <string name="diag_runs">Actualizaciones cumplidas</string>
     <string name="diag_runs_value">%1$d de %2$d (%3$d en segundo plano)</string>
+    <string name="diag_calls">Consultas de hoy</string>
+    <string name="diag_calls_value">%1$d de %2$d (tope alcanzado %3$d veces)</string>
     <string name="diag_permissions">Permisos</string>
     <string name="diag_permissions_value">Internet: sí · Ubicación: no se usa todavía</string>
     <string name="diag_battery">Batería</string>

@@ -22,7 +22,11 @@ class WeatherRepository(
     private val retryDelayMs: Long = WeatherConfig.RETRY_DELAY_MS,
     private val timeoutMs: Long = WeatherConfig.REQUEST_TIMEOUT_MS,
     private val metInBackground: Boolean = WeatherConfig.MET_NORWAY_IN_BACKGROUND,
+    private val dailyCap: Int = WeatherConfig.DAILY_CALL_CAP,
+    /** Día local del teléfono como número aaaammdd. */
+    private val dayOf: (Long) -> Int = { t -> java.time.Instant.ofEpochMilli(t).atZone(java.time.ZoneId.systemDefault()).toLocalDate().let { it.year * 10000 + it.monthValue * 100 + it.dayOfMonth } },
 ) {
+    private var calls = 0
     /** Resultado por lugar: lo que hay que mostrar y si es dato nuevo. */
     data class Outcome(val shown: Map<String, Forecast>, val source: Source?, val fresh: Boolean, val error: FetchError?)
 
@@ -35,26 +39,37 @@ class WeatherRepository(
             runsBackground = status.runsBackground + if (trigger == Trigger.BACKGROUND) 1 else 0,
         )
         if (unique.isEmpty()) { store.saveStatus(status); return Outcome(emptyMap(), status.currentSource, false, null) }
+        val day = dayOf(now)
+        if (status.callsDay != day) status = status.copy(callsDay = day, callsToday = 0)
+        calls = status.callsToday
+        // Tope diario alcanzado: se muestra lo guardado, nunca un error.
+        if (calls >= dailyCap) {
+            status = status.copy(capHits = status.capHits + 1)
+            store.saveStatus(status)
+            val shown = savedFor(unique, now)
+            return Outcome(shown, shown.values.firstOrNull()?.source ?: status.currentSource, false, null)
+        }
 
         var error: FetchError? = null
         var errorSource: Source? = null
         var got: List<Forecast>? = null
 
         for (attempt in 0..1) {
-            if (attempt == 1) delay(retryDelayMs)
+            if (attempt == 1) { if (calls >= dailyCap) break; delay(retryDelayMs) }
             when (val r = tryFetch(primary, unique, now)) {
                 is Try.Ok -> { got = r.list; break }
                 is Try.Fail -> { error = r.error; errorSource = Source.OPEN_METEO }
             }
         }
         val metAllowed = trigger != Trigger.BACKGROUND || metInBackground
-        if (got == null && metAllowed) {
+        if (got == null && metAllowed && calls < dailyCap) {
             when (val r = tryFetch(backup, unique, now)) {
                 is Try.Ok -> got = r.list
                 is Try.Fail -> { error = r.error; errorSource = Source.MET_NORWAY }
             }
         }
 
+        status = status.copy(callsToday = calls)
         if (got != null) {
             got.forEach { f ->
                 // Un dato de respaldo no pisa el pronóstico largo de Open-Meteo si este sigue vigente:
@@ -72,7 +87,7 @@ class WeatherRepository(
         }
 
         // Ninguna fuente respondió: se avanza con lo guardado.
-        val shown = unique.mapNotNull { p -> store.loadForecast(p.key)?.let { savedForHour(it, now) }?.let { p.key to it } }.toMap()
+        val shown = savedFor(unique, now)
         store.saveStatus(status.copy(
             lastError = error, lastErrorAt = now, lastErrorSource = errorSource,
             consecutiveFailures = status.consecutiveFailures + 1,
@@ -80,6 +95,9 @@ class WeatherRepository(
         ))
         return Outcome(shown, if (shown.isNotEmpty()) Source.SAVED_FORECAST else null, false, error)
     }
+
+    private fun savedFor(places: List<Place>, now: Long): Map<String, Forecast> =
+        places.mapNotNull { p -> store.loadForecast(p.key)?.let { savedForHour(it, now) }?.let { p.key to it } }.toMap()
 
     /** Lo guardado, sin red: para dibujar el widget en cualquier momento. */
     fun cached(place: Place): Forecast? = store.loadForecast(place.key)?.let { savedForHour(it, clock()) }
@@ -90,6 +108,7 @@ class WeatherRepository(
     }
 
     private suspend fun tryFetch(source: WeatherSource, places: List<Place>, now: Long): Try = try {
+        calls++
         val list = withTimeout(timeoutMs) { source.fetch(places, now) }
         val valid = list.map { f ->
             when (val v = Validator.check(f, now)) {

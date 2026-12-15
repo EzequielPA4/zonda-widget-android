@@ -21,6 +21,10 @@ object WeatherConfig {
     const val SELF_HEAL_AFTER_MS = 3 * 3_600_000L
     /** Cuánto se guarda del pronóstico por hora. */
     const val KEEP_FORECAST_HOURS = 72
-    /** Pausa mínima entre dos toques de refrescar que salen a internet. */
-    const val MANUAL_MIN_GAP_MS = 2 * 60_000L
+    /** Al tocar refrescar, si el dato tiene menos de esto se muestra lo guardado sin consultar. */
+    const val MANUAL_MIN_AGE_MS = 10 * 60_000L
+    /** Tope de consultas a proveedores por teléfono y por día (cada reintento cuenta). */
+    const val DAILY_CALL_CAP = 72
+    /** Reintentos automáticos seguidos como máximo, con espera creciente. */
+    const val MAX_RETRIES = 5
 }
