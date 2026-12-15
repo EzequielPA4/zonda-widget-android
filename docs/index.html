@@ -222,8 +222,10 @@ h2 i{color:var(--sol)}
 .lista li span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sol);padding-top:4px}
 @media (max-width:900px){.tamanos{grid-template-columns:1fr}.lista li{grid-template-columns:1fr;gap:2px}}
 
-.capturas{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--linea) transparent}
-.capturas figure{margin:0;flex:0 0 min(72%,270px);scroll-snap-align:start}
+.capturas{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.capturas figure{margin:0}
+@media (max-width:900px){.capturas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+.capturas::-webkit-scrollbar{display:none}.capturas figure{flex:0 0 min(72%,270px);scroll-snap-align:center}}
 .capturas img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:26px;border:1px solid var(--linea)}
 .capturas figcaption{margin-top:14px;font-size:15px;color:var(--niebla)}
 .capturas figcaption b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--sol);font-weight:500}
