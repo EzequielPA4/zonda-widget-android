@@ -25,7 +25,16 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v5
       - name: Pruebas unitarias, lint y APK de prueba
-        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle.log"
+      - name: Mostrar el error de Gradle
+        if: failure()
+        shell: bash
+        run: |
+          msg=$(grep -E -A12 "What went wrong|^e: |FAILED" "$RUNNER_TEMP/gradle.log" | head -60 | sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g')
+          echo "::error title=Gradle::$msg"
       - name: Guardar APK de prueba
         uses: actions/upload-artifact@v5
         with:
