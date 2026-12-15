@@ -53,8 +53,8 @@ jobs:
     name: Pruebas en emulador (API ${{ matrix.api }})
     needs: build
     runs-on: ubuntu-latest
-    # Android 16 es obligatoria. Con Android 12 el emulador falla al cerrarse aunque las pruebas pasen,
-    # y la imagen de Android 17 todavía no está disponible en GitHub: se intentan, pero no frenan una versión.
+    # Android 16 es obligatoria. Android 12 y 17 se intentan, pero todavía fallan en el emulador de GitHub
+    # (en Android 12 las pruebas pasan y falla después; en Android 17 falla al arrancar): no frenan una versión.
     continue-on-error: ${{ matrix.api != 36 }}
     strategy:
       fail-fast: false
